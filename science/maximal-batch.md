@@ -45,11 +45,16 @@ For $`N\ge4`$, use a circulant graph on the probes. Connect each vertex to its $
 ```math
 w_m=\frac{u_m}{Z'_N},\qquad
 u_m=\frac{N^2}{m(N-m)}\quad(1\le m\lt N),\qquad
-u_0=u_N=\frac{N}{N-1},\qquad
+u_0=u_N=\frac{N}{N-1}.
+```
+
+The normalizing sum uses the harmonic number $`H_j=\sum_{r=1}^j1/r`$.
+
+```math
 Z'_N=2NH_{N-1}+\frac{2N}{N-1}.
 ```
 
-Here $`H_j=\sum_{r=1}^j1/r`$. Apply one controlled-Z per edge, then query each probe once in parallel. The flag identifies all edges whose endpoints both survive. Undo those controlled-Z gates. Within survivor charge $`\ell`$, the normalized conditional vectors are the survivor Dicke state and that same state with a Z on each neighbor of the erased vertex. The relative sign at the top charge is $`+1`$ because $`D`$ is even. Also $`u_0=u_1/N=u_{N-1}/N=u_N`$, so the two branch vectors agree at each extreme. In particular $`G_0=G_n=(u_0/Z'_N)J_2`$, where $`J_2`$ is the two-by-two all-ones matrix.
+Apply one controlled-Z per edge, then query each probe once in parallel. The flag identifies all edges whose endpoints both survive. Undo those controlled-Z gates. Within survivor charge $`\ell`$, the normalized conditional vectors are the survivor Dicke state and that same state with a Z on each neighbor of the erased vertex. The relative sign at the top charge is $`+1`$ because $`D`$ is even. Also $`u_0=u_1/N=u_{N-1}/N=u_N`$, so the two branch vectors agree at each extreme. In particular $`G_0=G_n=(u_0/Z'_N)J_2`$, where $`J_2`$ is the two-by-two all-ones matrix.
 
 For $`1\le\ell\lt n`$, the diagonal entries of $`G_\ell`$ are
 
