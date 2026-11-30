@@ -15,12 +15,13 @@ f^*_{N,t,k}=\Theta\!\left(\min\!\left\{1,
 
 The constants are uniform over the budgets. For one gate and $`t\le N/4`$, this is of order $`\sqrt{t+1}/N`$. Exact success has positive probability precisely when $`k\le N-t`$. In the lossless case the success probability is exactly $`(1-k/(N+1))_+`$.
 
-The bound on failure alone does not resolve how fast success vanishes near the maximum feasible batch size. All claims count one call per physical probe, including discarded probes. The [implementation](science/implementation.md) accounts separately for preparation, coherent processing and the assumed exact known rotations.
+With one flagged erasure and the full batch $`k=N-1`$, the optimal success probability is asymptotic to $`1/(N\ln N)`$. Product probes achieve exactly $`2^{-(N-1)}`$. The [maximal-batch proof](science/maximal-batch.md) derives the leading constant from the charge weights that must survive either value of the erased bit.
 
 | Case | Exact accepted operation |
 | --- | --- |
 | Ten queries, one arbitrary erased probe, two output gates | Two five-probe blocks achieve $`p=2/3`$ on every erasure pattern. |
 | Same budgets with product probes | Every product-probe strategy has $`p\le 84883/131072\approx64.76\%`$ in the worst case, even with joint decoding. |
+| Eight queries, one arbitrary erased probe, seven output gates | The graph circuit succeeds with probability $`15/383`$. Product probes achieve at most $`1/128`$. |
 | General budgets | The intact-block decoder attains the optimal worst-case failure order. |
 
 ## Run the storage and retrieval circuit
@@ -31,12 +32,17 @@ The bound on failure alone does not resolve how fast success vanishes near the m
 
 Count all initial phase calls, including padding and probes later discarded. The circuit uses no protected stored register or later phase calls. The [resource account](science/implementation.md#apply-and-herald-the-gate) gives the exact success probability and the known gate and workspace costs. A finite gate set may change the accepted operation through rotation approximation.
 
+## Run the maximal-batch circuit
+
+For one flagged erasure and $`N-1`$ data qubits, prepare the [weighted Dicke superposition](science/maximal-batch.md#a-probe-that-attains-the-leading-constant), apply controlled-Z gates along the specified graph, and call the unknown gate once per probe. After the flag arrives, undo the edges among survivors. Compress the weights of the erased vertex's two survivor groups, its neighbors and its nonneighbors, with inverse Dicke transforms. Use the late data's weight as a coherent control for the common filter, uncompute the weight and measure the success flag. On success, return all the data qubits. The [circuit account](science/implementation.md#retrieve-the-maximal-batch-after-one-erasure) gives the known rotations and gate cost.
+
 ## Read the science
 
 | Question | Start here |
 | --- | --- |
 | When do the queries, erasures and data arrival happen? | [Operational model](science/model.md) |
 | Why can intact blocks implement the exact joint gate? | [Construction and converse](science/proof.md) |
+| What is the success law when the batch uses all surviving charges? | [Maximal batch after one erasure](science/maximal-batch.md) |
 | How do known gates implement the receiver? | [Circuit and resource account](science/implementation.md) |
 | Which ideas come from phase storage and lossy metrology? | [Related work](references/RELATED_WORK.md) |
 | How do I reproduce the finite cases? | [Verification](verification/README.md) |

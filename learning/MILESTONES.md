@@ -2,7 +2,7 @@
 
 These 30 milestones explain how to retain an unknown phase gate across flagged probe losses and apply it exactly to data that arrive later. The [Watrous bridge](WATROUS_BRIDGE.md) identifies the textbook sections and connects them to the project's methods. The [worked example](WORKED_EXAMPLE.md) follows a complete ten-probe experiment. The [science index](../science/README.md) links the proofs, and [flagged marked-address search](../science/flagged-search.md) compares a different receiver built on the same partial trace.
 
-The **11 background/preliminaries milestones** assemble the phase orbit, the loss model, the heralded operation and the necessary probability tools. The **19 narrative/innovation milestones** start with the exact pure-program filter. They build the loss lower bound and the construction before bringing the finite advantage and implementation into the same account.
+The **11 background/preliminaries milestones** assemble the phase orbit, the loss model, the heralded operation and the necessary probability tools. The **19 narrative/innovation milestones** start with the exact pure-program filter. They build the loss lower bound and the construction before bringing the finite advantage, maximal-batch law and implementation into the same account.
 
 | Phase | Milestones | Connection |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 | Narrative/innovation | [M12](#m12-the-charge-resolved-pure-program)–[M16](#m16-the-exact-lossless-optimum) | Optimal exact retrieval from a pure program and the lossless limit |
 | Narrative/innovation | [M17](#m17-the-mixed-survivor-program)–[M21](#m21-from-average-to-worst-pattern) | The worst-pattern bound from the charge information in the lost probes |
 | Narrative/innovation | [M22](#m22-build-a-uniform-charge-ladder)–[M26](#m26-dense-erasures-and-exact-feasibility) | The intact-block construction, pooled charge and dense-loss regime |
-| Narrative/innovation | [M27](#m27-ten-calls-and-two-late-data-qubits)–[M30](#m30-the-complete-loss-and-batch-law) | Finite advantage, implementation and the finished resource account |
+| Narrative/innovation | [M27](#m27-ten-calls-and-two-late-data-qubits)–[M30](#m30-the-complete-loss-and-batch-law) | Finite advantage, resource accounting and the maximal-batch law |
 
 ## Phase I · Background and preliminaries
 
@@ -368,12 +368,12 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 ### M30 The complete loss and batch law
 
-**Central question.** How do the exact filter, worst-pattern bound and explicit probes form one result?
+**Central question.** How can a single decoder match both hidden loss branches when every surviving charge is needed?
 
-**Understanding target.** Reconstruct the experiment and its all-regimes failure scale from the earlier milestones. Identify the no-loss endpoint, the strictly positive success region and the finite product-probe separation.
+**Understanding target.** Explain why every data charge has to share one success amplitude per hidden branch. Use the two extreme charge spaces to identify the common Gram-matrix support. Compare the harmonic upper bound with the weighted graph construction, the exact product benchmark and the general failure law.
 
 **Dependencies.** [M16](#m16-the-exact-lossless-optimum), [M21](#m21-from-average-to-worst-pattern), [M25](#m25-from-convolution-to-an-attainable-failure-scale), [M26](#m26-dense-erasures-and-exact-feasibility), [M27](#m27-ten-calls-and-two-late-data-qubits), [M28](#m28-choose-the-block-size), [M29](#m29-implementation-attribution-and-limits).
 
-**Conceptual connection.** Program charge spread connects the method and the limitation. Loss narrows the spread that any probe can reliably retain, and intact blocks preserve enough usable spread to match the scaling.
+**Conceptual connection.** At the maximal batch size, discarding another probe removes an essential charge. An even graph degree aligns the two extreme sectors, while the remaining sectors distinguish the two branch vectors well enough for one coherent filter.
 
-**Source pointers.** [Science index](../science/README.md) · [Operational model](../science/model.md) · [Scientific proof](../science/proof.md) · [Verification](../verification/README.md).
+**Source pointers.** [Science index](../science/README.md) · [Maximal-batch theorem](../science/maximal-batch.md) · [Graph circuit](../science/implementation.md#retrieve-the-maximal-batch-after-one-erasure) · [Verification](../verification/README.md).
