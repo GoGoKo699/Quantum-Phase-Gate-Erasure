@@ -58,20 +58,32 @@ The error bound is uniform in $`L\geq1`$ and $`k`$. In particular, when $`t\to\i
 
 For $`N\ge4`$, $`t=1`$ and $`k=n=N-1`$, use the [weighted graph probe](maximal-batch.md#a-probe-that-attains-the-leading-constant). The intact-block method above serves the general failure bound. This circuit keeps all surviving probes and uses their relative phases to attain the maximal-batch law.
 
-1. **Prepare the graph probe.** Start from $`N`$ zero qubits. Construct the ordered-string superposition $`\sum_m\sqrt{w_m}|1^m0^{N-m}\rangle`$. At step $`i`$, conditioned on all previous bits being one, stop at weight $`i-1`$ with probability $`w_{i-1}/\sum_{m\ge i-1}w_m`$. A single control on bit $`i-1`$ suffices. Use the [Dicke transform](../references/RELATED_WORK.md#circuits-for-the-maximal-batch), with reversed wire order for the ordered strings, to obtain $`\sum_m\sqrt{w_m}|D_m^N\rangle`$. Apply a controlled-Z on each edge of the specified circulant. Call the unknown phase gate once on each probe in one parallel layer. No additional register is kept through erasure.
-2. **Compress the flagged survivor sectors.** From the lost position, undo every controlled-Z whose endpoints survive. Split the surviving wires into the erased vertex's neighbor set and its complement. Apply the inverse Dicke transform independently to both groups. Use the [unary-to-binary conversion](#compress-the-block-charges) on each group to store its weight in a binary register and clear its old wires. The labels are $`(j,\ell-j)`$, with $`j`$ occupied neighbors and $`\ell`$ total survivor weight. For $`b=0,1`$ the branch vectors in these labels have coordinates
-   ```math
-   v_{b,\ell}(j)
-   =(-1)^{bj}\sqrt{
-     \frac{w_{\ell+b}\binom Dj\binom{n-D}{\ell-j}}
-          {\binom N{\ell+b}}
-    }.
-   ```
-   Terms outside the allowed weights are zero. The two groups' Dicke decompositions justify this compression for both hidden branches, so the decoder uses only the erased position.
-3. **Filter coherently using the data charge.** Compute the data weight $`\ell`$ into a reversible counter. Compute the known row
-   ```math
-   F_\ell=\sqrt{b_N}(1,1)G_\ell^+ V_\ell^\dagger.
-   ```
-   It has norm at most one and returns $`\sqrt{b_N}`$ on both branch vectors. For each control value $`\ell`$, use a unitary that sends the normalized row's adjoint to the same all-zero program label. Rotate a new flag, controlled on the weight and the all-zero program label, to put amplitude $`\|F_\ell\|`$ on flag one. Uncompute the data weight and measure the flag. On flag one the program label is fixed, and the data have acquired exactly $`U_\phi^{\otimes n}`$ with success $`2b_N`$. The input may be entangled with a reference. On flag zero the output may be discarded.
+### Prepare the graph probe
+
+Start from $`N`$ zero qubits. Construct the ordered-string superposition $`\sum_m\sqrt{w_m}|1^m0^{N-m}\rangle`$. At step $`i`$, conditioned on all previous bits being one, stop at weight $`i-1`$ with probability $`w_{i-1}/\sum_{m\ge i-1}w_m`$. A single control on bit $`i-1`$ suffices. Use the [Dicke transform](../references/RELATED_WORK.md#circuits-for-the-maximal-batch), with reversed wire order for the ordered strings, to obtain $`\sum_m\sqrt{w_m}|D_m^N\rangle`$. Apply a controlled-Z on each edge of the specified circulant. Call the unknown phase gate once on each probe in one parallel layer. No additional register is kept through erasure.
+
+### Compress the flagged survivor sectors
+
+From the lost position, undo every controlled-Z whose endpoints survive. Split the surviving wires into the erased vertex's neighbor set and its complement. Apply the inverse Dicke transform independently to both groups. Use the [unary-to-binary conversion](#compress-the-block-charges) on each group to store its weight in a binary register and clear its old wires. The labels are $`(j,\ell-j)`$, with $`j`$ occupied neighbors and $`\ell`$ total survivor weight. For $`b=0,1`$ the branch vectors in these labels have coordinates
+
+```math
+v_{b,\ell}(j)
+=(-1)^{bj}\sqrt{
+  \frac{w_{\ell+b}\binom Dj\binom{n-D}{\ell-j}}
+       {\binom N{\ell+b}}
+ }.
+```
+
+Terms outside the allowed weights are zero. The two groups' Dicke decompositions justify this compression for both hidden branches, so the decoder uses only the erased position.
+
+### Filter coherently using the data charge
+
+Compute the data weight $`\ell`$ into a reversible counter. Compute the known row
+
+```math
+F_\ell=\sqrt{b_N}(1,1)G_\ell^+ V_\ell^\dagger.
+```
+
+It has norm at most one and returns $`\sqrt{b_N}`$ on both branch vectors. For each control value $`\ell`$, use a unitary that sends the normalized row's adjoint to the same all-zero program label. Rotate a new flag, controlled on the weight and the all-zero program label, to put amplitude $`\|F_\ell\|`$ on flag one. Uncompute the data weight and measure the flag. On flag one the program label is fixed, and the data have acquired exactly $`U_\phi^{\otimes n}`$ with success $`2b_N`$. The input may be entangled with a reference. On flag zero the output may be discarded.
 
 All parameters depend on $`N`$ and the flag, and they can be precomputed without knowing $`\phi`$. The weights, binomial tables and Gram matrices specify the angles by square roots and fixed elementary rotations. Each row has at most $`N`$ entries. Two-level rotations reduce a row to one basis label with $`O(N)`$ rotations on $`O(\log N)`$ label qubits. A Gray-code sequence and reversible equality tests implement each controlled two-level rotation using $`O(\log^2 N)`$ known elementary gates and $`O(\log N)`$ reusable work qubits. There are $`N`$ data weight values. Dicke transforms and graph controlled-Z gates use $`O(N^2)`$ known gates, so the overall bound is $`O(N^2\log^2 N)`$ known gates, $`O(N+k)`$ live qubits, and $`N`$ unknown-gate calls. The bounds use arbitrary known wire pairs. A restricted hardware graph must also account for routing. Exactness uses the specified real-angle controls. On a finite gate set, approximating the angles can change the accepted channel.
