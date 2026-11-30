@@ -27,7 +27,7 @@ The extreme survivor weights have one-dimensional spaces. If either extreme $`G_
 
 For a pure probe the formula bounds success at a site by $`\sum_b\min_\ell\|v_{b,\ell}\|^2`$. It would be the bound even if a receiver were given the erased bit. Averaging over sites bounds worst-site success. The resulting function of the computational-basis probabilities is concave, as each minimum is over linear functions. It is invariant under permutations and simultaneous bit complementation. Averaging the probabilities over these operations can only increase this bound.
 
-After the average, let $`w_m=w_{N-m}`$ be the mass of total weight $`m`$, shared uniformly by strings of that weight. The two branch weights at survivor charge $`\ell`$ are $`(N-\ell)w_\ell/N`$ and $`(\ell+1)w_{\ell+1}/N`$. By symmetry their minima are equal, say $`q`$. Every admissible profile then has $`w_0=w_N\ge q`$ and $`w_m\ge qN/\min(m,N-m)`$ for $`1\le m<N`$. Normalization gives
+After the average, let $`w_m=w_{N-m}`$ be the mass of total weight $`m`$, shared uniformly by strings of that weight. The two branch weights at survivor charge $`\ell`$ are $`(N-\ell)w_\ell/N`$ and $`(\ell+1)w_{\ell+1}/N`$. By symmetry their minima are equal, say $`q`$. Every admissible profile then has $`w_0=w_N\ge q`$ and $`w_m\ge qN/\min(m,N-m)`$ for $`1\le m\lt N`$. Normalization gives
 
 ```math
 p_N^\star \le \frac{2}{Z_N},
@@ -44,14 +44,14 @@ For $`N\ge4`$, use a circulant graph on the probes. Connect each vertex to its $
 
 ```math
 w_m=\frac{u_m}{Z'_N},\qquad
-u_m=\frac{N^2}{m(N-m)}\quad(1\le m<N),\qquad
+u_m=\frac{N^2}{m(N-m)}\quad(1\le m\lt N),\qquad
 u_0=u_N=\frac{N}{N-1},\qquad
 Z'_N=2NH_{N-1}+\frac{2N}{N-1}.
 ```
 
 Here $`H_j=\sum_{r=1}^j1/r`$. Apply one controlled-Z per edge, then query each probe once in parallel. The flag identifies all edges whose endpoints both survive. Undo those controlled-Z gates. Within survivor charge $`\ell`$, the normalized conditional vectors are the survivor Dicke state and that same state with a Z on each neighbor of the erased vertex. The relative sign at the top charge is $`+1`$ because $`D`$ is even. Also $`u_0=u_1/N=u_{N-1}/N=u_N`$, so the two branch vectors agree at each extreme. In particular $`G_0=G_n=(u_0/Z'_N)J_2`$, where $`J_2`$ is the two-by-two all-ones matrix.
 
-For $`1\le\ell<n`$, the diagonal entries of $`G_\ell`$ are
+For $`1\le\ell\lt n`$, the diagonal entries of $`G_\ell`$ are
 
 ```math
 \alpha_\ell=\frac{N}{Z'_N\ell},
@@ -65,7 +65,7 @@ The normalized overlap is the mean sign $`(-1)^j`$ for $`j`$ occupied neighbors 
 c_\ell=\frac{[z^\ell](1-z)^D(1+z)^{n-D}}{\binom n\ell}.
 ```
 
-Set $`\rho_N=\max_{1\le\ell<n}|c_\ell|`$. To bound it, put $`a=\lfloor N/2\rfloor`$.
+Set $`\rho_N=\max_{1\le\ell\lt n}|c_\ell|`$. To bound it, put $`a=\lfloor N/2\rfloor`$.
 
 - For $`N=2a`$ the numerator polynomial is $`(1-z^2)^{a-1}(1\pm z)`$. At degrees $`2r,2r+1`$ the numerator magnitude is $`\binom{a-1}r`$. One term of Vandermonde's sum bounds the denominator below by this numerator times $`\binom ar`$ or $`\binom a{r+1}`$, respectively. The additional factor is at least $`a`$ in the interior.
 - For $`N=2a+1`$ the polynomial is $`(1-z^2)^a`$ or $`(1-z^2)^{a-1}(1+z)^2`$. The even coefficient magnitude at $`2r`$ is at most $`\binom ar`$, while the denominator is at least $`\binom ar^2`$. Odd coefficients vanish in the first case. In the second case they have magnitude $`2\binom{a-1}r`$ at $`2r+1`$, while one term of the denominator is $`\binom{a-1}r\binom{a+1}{r+1}`$.
