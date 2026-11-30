@@ -14,6 +14,7 @@ The checks use integers, rational probabilities, and symbolic powers of the unkn
 - The hypergeometric mean-squared error of the erased-charge estimator and the posterior variance bound on an asymmetric probe profile.
 - Every one-site erasure pattern for two five-probe blocks. The joint two-gate success probability is exactly `2/3`. The product-probe success ceiling is `84883/131072`, approximately `0.64760590`.
 - Two-site erasures across a small block layout and selected product profiles for the Fourier bound.
+- The [maximal-batch graph probe](../science/maximal-batch.md). The suite checks rational overlap bounds through 101 probes. It enumerates signed probe strings, verifies the two hidden branch responses, and checks selected data–reference coherences for every erased position with four through nine probes. With eight probes the graph filter succeeds on seven delayed data qubits with probability 15/383, against the exact product optimum 1/128.
 
 See the [proof](../science/proof.md) for the arbitrary-probe converse, the uniform asymptotic bounds, and the Fourier inequality behind the product ceiling.
 

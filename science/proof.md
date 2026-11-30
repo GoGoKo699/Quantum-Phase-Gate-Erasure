@@ -166,7 +166,7 @@ The best product-probe success probability is therefore at most $`84883/131072\a
 
 ## Bounds on success at large batch sizes
 
-The failure order alone leaves open the rate at which success vanishes for large batches. The [explicit block circuit](implementation.md#success-when-the-batch-grows-with-the-number-of-probes) has a Gaussian limit in a specified sparse-loss scaling. A uniform upper bound on the best success probability complements that construction.
+The failure order alone leaves open the rate at which success vanishes for large batches. For one erasure and $`k=N-1`$, the [maximal-batch theorem](maximal-batch.md) determines the leading success probability $`1/(N\ln N)`$ by retaining all survivors. The [explicit block circuit](implementation.md#success-when-the-batch-grows-with-the-number-of-probes) has a Gaussian limit in a specified sparse-loss scaling. A uniform upper bound on the best success probability complements that construction.
 
 For any real charge center $`a`$, split the sum of $`\min(w_m,w_{m+k})`$ at $`m=a-k/2`$. In the lower half bound the minimum by $`w_m`$, and in the upper half use $`w_{m+k}`$. This upper bounds $`s_k(w)`$ by the probability of lying at distance at least $`k/2`$ from $`a`$.
 

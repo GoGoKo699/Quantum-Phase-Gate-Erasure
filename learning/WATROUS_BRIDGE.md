@@ -43,6 +43,12 @@ Partial trace can be calculated by expanding the program in a computational basi
 
 The construction takes a complementary route. A uniform superposition over one string of each possible weight provides a flat charge profile within each block. Every affected block can be discarded using the position flags. Intact blocks remain pure and independent across blocks, and their charge distributions convolve. The resulting spread supports enough overlapping charge windows to match the failure lower bound in order.
 
+## From the Choi condition to the maximal-batch filter
+
+Revisit §§1.1.3, 2.1.3 and 2.2.2. With one loss and as many data qubits as survivors, the lowest and highest data charges together force the scalar multiplying the target unitary to be constant in the unknown phase. For each data charge the two erased-bit components give two program vectors, with a two-by-two Gram matrix. The same operator must be dominated by every one of these matrices. Its trace is the accepted probability. This is the contraction argument of §2.2.2 applied to a pair of program directions instead of a single direction.
+
+Use [M30](MILESTONES.md#m30-the-complete-loss-and-batch-law) and the [maximal-batch proof](../science/maximal-batch.md) to see why the extreme charges fix the allowed ray. The graph probe makes the extreme rays agree and gives a small overlap between the two hidden branch directions elsewhere. The [circuit](../science/implementation.md#retrieve-the-maximal-batch-after-one-erasure) uncomputes the data-weight counter before reading out success, so it preserves coherences between charges.
+
 ## Compare the flagged search task
 
 Use §2.1.3 to expand the erased port in its address basis, then apply §3.1 to the resulting density operators for two different marks. Express the overlap of those operators as a sum of squared overlaps between all pairs of hidden branches. Compare this with the rank-one Choi argument in §2.2.2, which controls every accepted branch of a single target gate.

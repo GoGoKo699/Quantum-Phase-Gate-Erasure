@@ -35,4 +35,6 @@ The physical charge of a bit string is its Hamming weight. A full-probe charge s
 
 One can constrain entanglement depth by allowing mixtures of products over blocks of at most $`d`$ probes. A classical label may specify the partition and the state of each block. The depth-constrained lower bound allows the receiver to know that label. At $`d=1`$ this includes unequal local preparations and arbitrary joint decoding.
 
+The [maximal-batch theorem](maximal-batch.md) specializes to one erased probe and $`k=N-1`$, with the same timeline, unrestricted probe entanglement and exactness criterion.
+
 A reusable protected program would define a different storage task. Likewise, if data could be encoded before the calls, a covariant erasure code could carry the data through the phase operation. Here the data are independent of the storage procedure and are supplied only at retrieval. See [related work](../references/RELATED_WORK.md).

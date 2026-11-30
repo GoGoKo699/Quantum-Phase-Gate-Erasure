@@ -14,4 +14,10 @@ Phase-estimation work identifies the effect of loss on available number fluctuat
 
 Covariant Erasure Yield encodes a data qubit supplied before loss into two adjacent charge sectors, then recovers its entire state exactly on success. Its converse uses the erased charges to distinguish the two encoded sectors. Encoding a known superposition in such a code would supply a single program token. Delayed exact application at success approaching one requires a broader charge resource. Here the conditional spread of that resource controls an arbitrary batch of later-supplied data. [Covariant Erasure Yield, model and proof at the inspected revision](https://github.com/GoGoKo699/Covariant-Erasure-Yield/blob/c51e759e502d272381c7694732bfa324955ba395/science/model.md)
 
-The contribution is the minimax failure law for this delayed exact task, the explicit flagged-loss block design, and the same-budget separation from all product probes. The [bibliography](references.bib) lists the starting sources.
+## Circuits for the maximal batch
+
+Bärtschi and Eidenbenz construct a unitary that maps every ordered bit string to its corresponding Dicke state. By linearity, one application prepares a coherent superposition of Dicke states from its ordered-string version. Inverting it on separate groups compresses their weights coherently. [Bärtschi and Eidenbenz, FCT 2019](https://arxiv.org/abs/1904.07358)
+
+The graph circuit uses the controlled-Z rule for a qubit conditioned on its computational-basis value. A one on that qubit supplies a Z on each neighbor after undoing edges among survivors, as in graph-state measurement rules. Here the erased outcome is hidden and the initial superposition has nonuniform charge weights. The same data-controlled row matches both erased-bit components. [Hein, Eisert, and Briegel, *Phys. Rev. A* **69**, 062311 (2004)](https://doi.org/10.1103/PhysRevA.69.062311)
+
+The [maximal-batch proof](../science/maximal-batch.md) uses the full range of survivor charges to match the two hidden branches and obtain the sharp success law. The general minimax failure law, the intact-block design and the finite product-probe comparison are in the [main proof](../science/proof.md). The [bibliography](references.bib) lists the starting sources.
