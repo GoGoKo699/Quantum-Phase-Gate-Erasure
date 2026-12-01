@@ -220,7 +220,7 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 **Conceptual connection.** The proof can analyze conditional charge distributions even when the actual receiver cannot see which component represents the lost bits. The same expansion gives hidden-address components for finite marked-set discrimination, where supports for different marks must be orthogonal.
 
-**Source pointers.** [Scientific proof](../science/proof.md).
+**Source pointers.** [Scientific proof](../science/proof.md) · [Matrix optimization for a fixed probe](../science/near-maximal-batch.md#an-exact-matrix-optimization-for-a-fixed-probe).
 
 ### M18 Failure as missing overlap
 
@@ -368,12 +368,12 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 ### M30 The complete loss and batch law
 
-**Central question.** How can a single decoder match both hidden loss branches when every surviving charge is needed?
+**Central question.** How does one receiver preserve both hidden loss branches while using several charge shifts?
 
-**Understanding target.** Explain why every data charge has to share one success amplitude per hidden branch. Use the two extreme charge spaces to identify the common Gram-matrix support. Compare the harmonic upper bound with the weighted graph construction, the exact product benchmark and the general failure law.
+**Understanding target.** Derive the Gram inequalities for each shift. Explain why the shifts can be accepted together, why the extreme charge spaces fix one common ray at full width, and why a truncated graph probe opens a two-dimensional filter for the retained interior shifts. Compare the harmonic upper bound with the graph construction, the product exponent, and the general failure law.
 
 **Dependencies.** [M16](#m16-the-exact-lossless-optimum), [M21](#m21-from-average-to-worst-pattern), [M25](#m25-from-convolution-to-an-attainable-failure-scale), [M26](#m26-dense-erasures-and-exact-feasibility), [M27](#m27-ten-calls-and-two-late-data-qubits), [M28](#m28-choose-the-block-size), [M29](#m29-implementation-attribution-and-limits).
 
-**Conceptual connection.** At the maximal batch size, discarding another probe removes an essential charge. An even graph degree aligns the two extreme sectors, while the remaining sectors distinguish the two branch vectors well enough for one coherent filter.
+**Conceptual connection.** At the maximal batch size, discarding another probe removes an essential charge. A small gap between the survivor and data counts lets the receiver use several shifts. Discarding a small fraction of those shifts saves probe probability at the most costly charge tails. The remaining shifts yield the logarithmic law while preserving the data's reference.
 
-**Source pointers.** [Science index](../science/README.md) · [Maximal-batch theorem](../science/maximal-batch.md) · [Graph circuit](../science/implementation.md#retrieve-the-maximal-batch-after-one-erasure) · [Verification](../verification/README.md).
+**Source pointers.** [Science index](../science/README.md) · [Maximal-batch theorem](../science/maximal-batch.md) · [Near-maximal law](../science/near-maximal-batch.md) · [Multi-shift graph circuit](../science/implementation.md#retrieve-a-near-maximal-batch) · [Verification](../verification/README.md).

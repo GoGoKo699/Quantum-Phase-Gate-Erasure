@@ -63,3 +63,9 @@ p_{\mathrm{prod}}\leq
 ```
 
 The same bound holds if the strategy randomly chooses its product preparation and tells the decoder which one it chose. The entangled protocol's success is $`2/3`$ on every erasure pattern. These finite numbers give an advantage at fixed query budget for an exact joint task. See the [verification](../verification/README.md) and the [implementation](../science/implementation.md) for the finite checks and full receiver.
+
+## Six gates from eight calls
+
+Use a weighted graph probe on eight sites, lose one flagged site, and request six delayed gates. Seven program qubits survive. Applying the [uncut graph profile](../science/maximal-batch.md#a-probe-that-attains-the-leading-constant) gives two usable shifts. A data basis string of weight $`r`$ uses survivor charge $`r`$ for shift zero and charge $`r+1`$ for shift one. The two paths are orthogonal at any fixed data weight. Each path uses the same filter response for both erased-bit values and admits probability $`15/383`$.
+
+For example, start with a superposition of the all-zero and all-one data strings together with a reference. Shift zero uses program charges 0 and 6 for those two terms. Shift one uses charges 1 and 7. The relative phase factor is $`e^{6i\phi}`$ in both accepted outcomes. Clearing the original program and data-weight labels before measuring protects the coherence. Adding the probabilities gives $`30/383`$. The [proof](../science/near-maximal-batch.md#a-finite-comparison) gives the product ceiling $`\sqrt{14}/64`$ and the unrestricted revealed-bit bound of $`3/25`$.

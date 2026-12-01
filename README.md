@@ -17,11 +17,14 @@ The constants are uniform over the budgets. For one gate and $`t\le N/4`$, this 
 
 With one flagged erasure and the full batch $`k=N-1`$, the optimal success probability is asymptotic to $`1/(N\ln N)`$. Product probes achieve exactly $`2^{-(N-1)}`$. The [maximal-batch proof](science/maximal-batch.md) derives the leading constant from the charge weights that must survive either value of the erased bit.
 
+For $`k=N-1-s`$ with $`s=o(N)`$, the optimal success after one flagged loss is asymptotic to $`(s+1)/(N\ln[N/(s+1)])`$. A graph probe with truncated charge weights and a filter for several charge shifts attains the law. Every product preparation has at most $`\exp[-N\ln 2+o(N)]`$ success. [Near-maximal batch](science/near-maximal-batch.md)
+
 | Case | Exact accepted operation |
 | --- | --- |
 | Ten queries, one arbitrary erased probe, two output gates | Two five-probe blocks achieve $`p=2/3`$ on every erasure pattern. |
 | Same budgets with product probes | Every product-probe strategy has $`p\le 84883/131072\approx64.76\%`$ in the worst case, even with joint decoding. |
 | Eight queries, one arbitrary erased probe, seven output gates | The graph circuit succeeds with probability $`15/383`$. Product probes achieve at most $`1/128`$. |
+| Eight queries, one arbitrary erased probe, six output gates | Two graph shifts give success $`30/383`$. Product probes give at most $`\sqrt{14}/64`$. |
 | General budgets | The intact-block decoder attains the optimal worst-case failure order. |
 
 ## Run the storage and retrieval circuit
@@ -36,6 +39,8 @@ Count all initial phase calls, including padding and probes later discarded. The
 
 For one flagged erasure and $`N-1`$ data qubits, prepare the [weighted Dicke superposition](science/maximal-batch.md#a-probe-that-attains-the-leading-constant), apply controlled-Z gates along the specified graph, and call the unknown gate once per probe. After the flag arrives, undo the edges among survivors. Compress the weights of the erased vertex's two survivor groups, its neighbors and its nonneighbors, with inverse Dicke transforms. Use the late data's weight as a coherent control for the common filter, uncompute the weight and measure the success flag. On success, return all the data qubits. The [circuit account](science/implementation.md#retrieve-the-maximal-batch-after-one-erasure) gives the known rotations and gate cost.
 
+For a near-maximal batch, the [multi-shift circuit](science/implementation.md#retrieve-a-near-maximal-batch) keeps the difference between the program charge and the data charge and erases the original charge labels before reading success. This preserves data coherences across charges while retaining several accepted shifts.
+
 ## Read the science
 
 | Question | Start here |
@@ -43,6 +48,7 @@ For one flagged erasure and $`N-1`$ data qubits, prepare the [weighted Dicke sup
 | When do the queries, erasures and data arrival happen? | [Operational model](science/model.md) |
 | Why can intact blocks implement the exact joint gate? | [Construction and converse](science/proof.md) |
 | What is the success law when the batch uses all surviving charges? | [Maximal batch after one erasure](science/maximal-batch.md) |
+| What changes when the batch is slightly smaller? | [Near-maximal batch and product benchmark](science/near-maximal-batch.md) |
 | How do known gates implement the receiver? | [Circuit and resource account](science/implementation.md) |
 | Which ideas come from phase storage and lossy metrology? | [Related work](references/RELATED_WORK.md) |
 | How do I reproduce the finite cases? | [Verification](verification/README.md) |
