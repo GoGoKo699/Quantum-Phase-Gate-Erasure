@@ -24,7 +24,7 @@ There is also a matching entanglement-depth tradeoff. Call a probe $`d`$-produci
 D_{N,t,d}=1+\sqrt{(N-t)\min\!\left\{d,\frac{N}{t+1}\right\}}.
 ```
 
-Thus depth helps until it reaches order $`N/(t+1)`$. Depth one already attains the optimal order when a constant fraction of sites is lost. This statement concerns failure in the exact-channel task. An order-one failure bound leaves room for different success probabilities at large $`k`$.
+Thus depth helps until it reaches order $`N/(t+1)`$. Depth one already attains the optimal order when a constant fraction of sites is lost. This statement concerns failure in the exact-channel task. An order-one failure bound leaves room for different success probabilities at large $`k`$. The [near-maximal theorem](near-maximal-batch.md) resolves that success scale for one flagged erasure.
 
 ## Exact retrieval from a pure program
 

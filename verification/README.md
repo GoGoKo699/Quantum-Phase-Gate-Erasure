@@ -15,6 +15,7 @@ The checks use integers, rational probabilities, and symbolic powers of the unkn
 - Every one-site erasure pattern for two five-probe blocks. The joint two-gate success probability is exactly `2/3`. The product-probe success ceiling is `84883/131072`, approximately `0.64760590`.
 - Two-site erasures across a small block layout and selected product profiles for the Fourier bound.
 - The [maximal-batch graph probe](../science/maximal-batch.md). The suite checks rational overlap bounds through 101 probes. It enumerates signed probe strings, verifies the two hidden branch responses, and checks selected data–reference coherences for every erased position with four through nine probes. With eight probes the graph filter succeeds on seven delayed data qubits with probability 15/383, against the exact product optimum 1/128.
+- The [near-maximal graph probe](../science/near-maximal-batch.md) and its multi-shift filter. The suite verifies both uncut and truncated Gram inequalities for all flags in four finite layouts. It checks every data-charge matrix unit with exact Fourier coefficients, reproduces the eight-call six-gate witness $`30/383`$, and certifies the exact revealed-bit upper bound $`3/25`$ with rational primal and dual data. It checks the product-charge bound on fair and nonuniform product probes and the analytic separation in the eight-call case.
 
 See the [proof](../science/proof.md) for the arbitrary-probe converse, the uniform asymptotic bounds, and the Fourier inequality behind the product ceiling.
 

@@ -6,7 +6,7 @@ One flagged erasure leaves $`n=N-1`$ probes. Consider the largest feasible reque
 \lim_{N\to\infty} (N\ln N)p_N^\star=1.
 ```
 
-With product probes, even a collective decoder with shared classical randomness has optimal success $`2^{-n}`$. The protocol below uses a weighted Dicke superposition and controlled-Z gates. It works for every erased position and needs only the position flag, with no protected quantum register. Exactness covers the entire batch and its correlations with a reference.
+With product probes, even a collective decoder with shared classical randomness has optimal success $`2^{-n}`$. The protocol below uses a weighted Dicke superposition and controlled-Z gates. It works for every erased position and needs only the position flag, with no protected quantum register. Exactness covers the entire batch and its correlations with a reference. The [near-maximal theorem](near-maximal-batch.md) gives the optimal success when the batch leaves $`s=o(N)`$ survivors in excess of the requested gates.
 
 ## What an exact decoder must preserve
 

@@ -49,6 +49,12 @@ Revisit §§1.1.3, 2.1.3 and 2.2.2. With one loss and as many data qubits as sur
 
 Use [M30](MILESTONES.md#m30-the-complete-loss-and-batch-law) and the [maximal-batch proof](../science/maximal-batch.md) to see why the extreme charges fix the allowed ray. The graph probe makes the extreme rays agree and gives a small overlap between the two hidden branch directions elsewhere. The [circuit](../science/implementation.md#retrieve-the-maximal-batch-after-one-erasure) uncomputes the data-weight counter before reading out success, so it preserves coherences between charges.
 
+## Use several charge shifts
+
+Keep the same Choi argument and take Fourier coefficients of the scalar multiplying the target unitary. For a fixed shift, the Gram inequalities say that one prescribed response to the two hidden branch vectors is a contraction at every charge in the window. At a fixed data weight, different shifts use orthogonal program charges and leave orthogonal shift labels. This direct sum is a contraction. The shift persists as a legal environment record because it takes the same value across the data weights in that branch.
+
+In the [near-maximal proof](../science/near-maximal-batch.md), distinguish the erased bit in the mathematical expansion from the shift recorded by the apparatus. Use the [eight-call example](WORKED_EXAMPLE.md#six-gates-from-eight-calls) to match the weight pairs across the two shifts. Then explain why eliminating a few extreme shifts lets the encoder spend less probability on tail charges.
+
 ## Compare the flagged search task
 
 Use §2.1.3 to expand the erased port in its address basis, then apply §3.1 to the resulting density operators for two different marks. Express the overlap of those operators as a sum of squared overlaps between all pairs of hidden branches. Compare this with the rank-one Choi argument in §2.2.2, which controls every accepted branch of a single target gate.

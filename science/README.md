@@ -1,6 +1,6 @@
 # Science of phase-gate storage under erasure
 
-An intact probe program carries the unknown gate in the relative phase between its excitation sectors. A loss flag identifies physical sites; it does not reveal which excitation was lost. The intact-block construction retains pure survivor blocks. At the maximal batch size after one erasure, the graph probe instead keeps every surviving qubit and uses the same filter for either erased-bit value. The converse treats the lost bits as a classical record that narrows how widely charge can be distributed in a conditional survivor state.
+An intact probe program carries the unknown gate in the relative phase between its excitation sectors. A loss flag identifies physical sites; it does not reveal which excitation was lost. The intact-block construction retains pure survivor blocks. At near-maximal batch sizes after one erasure, the graph probe instead keeps every surviving qubit. It uses orthogonal shift labels to preserve coherence while filtering both hidden loss branches. The converse treats the lost bits as a classical record that narrows how widely charge can be distributed in a conditional survivor state.
 
 | Step | Result |
 | --- | --- |
@@ -8,6 +8,7 @@ An intact probe program carries the unknown gate in the relative phase between i
 | Use a pure program as a gate | [Charge-window receiver and optimality](proof.md) |
 | Compare a block design with all encodings | [Achievability, sampling converse and finite separation](proof.md) |
 | Resolve success for one erasure and the maximal batch | [Hidden-branch Gram test and graph probe](maximal-batch.md) |
+| Resolve the near-maximal success law | [Several shifts, truncated charge weights and the product benchmark](near-maximal-batch.md) |
 | Compile the receiver with known gates | [Circuit and resources](implementation.md) |
 | Relate exact storage to estimation, replication and recovery | [Related work](../references/RELATED_WORK.md) |
 | Compare exact retrieval with identification after loss | [Flagged marked-address search](flagged-search.md) |
