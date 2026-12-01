@@ -49,7 +49,9 @@ For one flagged erasure and $`N-1`$ data qubits, prepare the [weighted Dicke sup
 
 The [science index](science/README.md) connects the results and their limits.
 
-## Sister project
+<a id="sister-project"></a>
+
+## Related work on flagged marked-set search
 
 [Quantum Parallel Marked Set](https://github.com/GoGoKo699/Quantum-Parallel-Marked-Set/blob/main/science/flagged-erasure.md) applies the same flagged-loss reduction to exact identification of a marked address. With five addresses and three parallel calls, a protected qutrit enables exact identification after one arbitrary port erasure and is optimal for coherent recovery of the queried-state span. Whether a qubit suffices for classical identification remains open. [Compare the two tasks](science/flagged-search.md).
 
