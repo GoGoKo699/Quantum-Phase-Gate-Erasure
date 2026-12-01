@@ -62,7 +62,7 @@ Use the [even circulant controlled-Z graph](maximal-batch.md#a-probe-that-attain
 c_\ell=
 \frac{[z^\ell](1-z)^D(1+z)^{n-D}}{\binom n\ell},
 \qquad
-\rho_N=\max_{1\le\ell<n}|c_\ell|=O(1/N).
+\rho_N=\max_{1\le\ell\lt n}|c_\ell|=O(1/N).
 ```
 
 The overlap bound is proved for this graph in the [full-width construction](maximal-batch.md#a-probe-that-attains-the-leading-constant). It depends on the normalized directions, so changing the charge weights leaves it intact wherever both branch masses are positive.
@@ -91,7 +91,7 @@ p^*_{N,1,k}\ge
 Z=\begin{cases}Z_L,&L\ge1,\\ Z'_N,&L=0.\end{cases}
 ```
 
-When $`L\ge1`$, the retained fraction is $`(s-2L+1)/(s+1)=1-O(1/A)`$. Also $`(s+1)/L=O(1+A)`$, including when the floor sets $`L=1`$, so $`Z_L=2N[A+O(\ln A)]`$. When $`L=0`$, $`s<2(1+A)`$ gives $`\ln N=A+O(\ln A)`$ and the same normalization estimate for $`Z'_N`$. Combining the graph probability and the converse gives the leading constant, with relative error $`O(\ln A/A)`$ as $`A\to\infty`$. The [circuit account](implementation.md#retrieve-a-near-maximal-batch) describes how to retain the shift without recording the data charge.
+When $`L\ge1`$, the retained fraction is $`(s-2L+1)/(s+1)=1-O(1/A)`$. Also $`(s+1)/L=O(1+A)`$, including when the floor sets $`L=1`$, so $`Z_L=2N[A+O(\ln A)]`$. When $`L=0`$, $`s\lt 2(1+A)`$ gives $`\ln N=A+O(\ln A)`$ and the same normalization estimate for $`Z'_N`$. Combining the graph probability and the converse gives the leading constant, with relative error $`O(\ln A/A)`$ as $`A\to\infty`$. The [circuit account](implementation.md#retrieve-a-near-maximal-batch) describes how to retain the shift without recording the data charge.
 
 ## Product probes retain an exponential penalty
 
@@ -110,4 +110,4 @@ With eight calls, one arbitrary erased probe and six delayed gates, the uncut gr
 
 To bound unrestricted success, reveal the erased bit and average over sites and permutations as above. For normalized weights $`w_m`$, maximize the sum of four nonnegative branch-window values. The value for a given shift and bit must lie below the corresponding $`\alpha_\ell`$ or $`\beta_\ell`$ at every charge in that window. The [finite verifier](../verification/README.md) supplies matching rational data with objective $`3/25`$. This is an upper bound on the receiver that only sees the position.
 
-For product preparation in this finite case, the two shift contributions are at most $`\sqrt{w_0w_{n-1}}`$ and $`\sqrt{w_1w_n}`$. In the first product of probabilities the paired strings have one common zero, and in the second they have one common one. The same string argument as above bounds these two terms by $`2^{-(n-1)}\sqrt{\sum_i(1-u_i)^2}`$ and $`2^{-(n-1)}\sqrt{\sum_i u_i^2}`$, respectively. Cauchy–Schwarz and $`(1-u_i)^2+u_i^2\le1`$ give an overall bound of $`2^{-(n-1)}\sqrt{2n}`$. At $`n=7`$ this is $`\sqrt{14}/64<30/383`$, so the graph beats all product preparations at the same budget.
+For product preparation in this finite case, the two shift contributions are at most $`\sqrt{w_0w_{n-1}}`$ and $`\sqrt{w_1w_n}`$. In the first product of probabilities the paired strings have one common zero, and in the second they have one common one. The same string argument as above bounds these two terms by $`2^{-(n-1)}\sqrt{\sum_i(1-u_i)^2}`$ and $`2^{-(n-1)}\sqrt{\sum_i u_i^2}`$, respectively. Cauchy–Schwarz and $`(1-u_i)^2+u_i^2\le1`$ give an overall bound of $`2^{-(n-1)}\sqrt{2n}`$. At $`n=7`$ this is $`\sqrt{14}/64\lt 30/383`$, so the graph beats all product preparations at the same budget.

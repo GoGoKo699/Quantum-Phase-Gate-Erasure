@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CAPTURE_REVISION: '7c985e16f200517ecba319a41ff16ca2a14c7fd3'
+      CAPTURE_REVISION: '8166e21a2d5f1641f1cf6100ce355688f432e09e'
       HELPER_URL: https://raw.githubusercontent.com/GoGoKo699/Entanglement-Assistance-Output-Limits/ae79fb2bf56f12c8171100d676b771e635a5013f/verification/hosted_math
     steps:
       - name: Check out the pinned scientific source
@@ -65,14 +65,19 @@ jobs:
             --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY"
             --revision "$CAPTURE_REVISION"
           )
-          if "${capture[@]}" --output "$evidence/first"; then
-            exit 0
-          fi
-          if python3 -c 'import json, pathlib, sys; failures = json.loads(pathlib.Path(sys.argv[1]).read_text())["failures"]; sys.exit(0 if failures and all(item["category"] == "transport_failure" for item in failures) else 1)' "$evidence/first/capture-state.json"; then
-            "${capture[@]}" --resume-from "$evidence/first" --output "$evidence/resumed"
-          else
-            exit 1
-          fi
+          resume=()
+          for attempt in 1 2 3 4 5 6; do
+            output="$evidence/attempt-$attempt"
+            if "${capture[@]}" "${resume[@]}" --output "$output"; then
+              exit 0
+            fi
+            if ! python3 -c 'import json, pathlib, sys; failures = json.loads(pathlib.Path(sys.argv[1]).read_text())["failures"]; sys.exit(0 if failures and all(item["category"] == "transport_failure" for item in failures) else 1)' "$output/capture-state.json"; then
+              exit 1
+            fi
+            resume=(--resume-from "$output")
+            sleep 15
+          done
+          exit 1
       - name: Retain the captures and comparison reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
