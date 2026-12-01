@@ -358,7 +358,7 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 **Central question.** Which claims concern queries, circuits or other phase tasks?
 
-**Understanding target.** Separate the query budget from preparation, decoder rotations, and workspace. Compare delayed exact application with lossless programming, approximate replication, phase estimation and pre-encoded data recovery. In the sister task, distinguish the protected qutrit from the queried ports and compare classical identification with coherent recovery.
+**Understanding target.** Separate the query budget from preparation, decoder rotations, and workspace. Compare delayed exact application with lossless programming, approximate replication, phase estimation and pre-encoded data recovery. In flagged marked-address search, distinguish the protected qutrit from the queried ports and compare classical identification with coherent recovery.
 
 **Dependencies.** [M11](#m11-the-complete-experimental-timeline), [M16](#m16-the-exact-lossless-optimum), [M21](#m21-from-average-to-worst-pattern), [M26](#m26-dense-erasures-and-exact-feasibility), [M28](#m28-choose-the-block-size).
 

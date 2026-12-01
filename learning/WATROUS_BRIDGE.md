@@ -13,7 +13,7 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information*, C
 | States, reductions and purifications | §§2.1.2–2.1.3 | Describe the surviving program and the data's inaccessible reference |
 | Channels, Choi matrices and Kraus representations | §§2.2.1–2.2.3 | Express the exact accepted operation and control what each Kraus term can do |
 | Measurements and outcomes | §§2.3.1–2.3.2 | Interpret the success flag and complete the instrument with a failure branch |
-| Quantum state discrimination | §3.1 | Compare exact gate retrieval with exact identification in the sister project |
+| Quantum state discrimination | §3.1 | Compare exact gate retrieval with exact marked-address identification |
 
 Watrous supplies the operator and channel language. The integer-phase Fourier argument, sampling calculation and intact-block design are developed in the [project's proof](../science/proof.md). The [related work](../references/RELATED_WORK.md) describes the inherited phase-gate storage method and distinguishes the exact delayed-data task from metrology and covariant recovery.
 
