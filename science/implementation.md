@@ -97,3 +97,28 @@ For one loss and a batch of $`k=N-1-s`$ gates, use the [near-maximal charge prof
 3. Clear the survivor total-weight label by subtracting the recovered value $`j+r`$. Reverse the data-weight computation. Measure the success flag, then discard the shift and branch environment on a successful run. Keeping the old total-weight label would destroy coherence between data weights. The success environment keeps only the same branch response $`B|b\rangle`$ and the same shift $`j`$ across the data superposition. The phase $`e^{ij\phi}`$ is common within that outcome.
 
 The rank of each contraction is at most two. To implement it, use its known singular vectors to rotate the two right singular directions to the first two label states, then rotate a fresh flag by the singular values on those states. The coefficient of flag one is zero for all other states. A final unitary on the retained branch label applies the left singular-vector rotation. The basis reduction uses $`O(N)`$ two-level rotations per survivor charge on $`O(\log N)`$ label qubits. Only $`N`$ survivor charges need this reduction, since the matrix is the same for all retained shifts at a fixed charge. With the [earlier compilation of two-level rotations](#filter-coherently-using-the-data-charge), the bound is $`O(N^2\log^2N)`$ known elementary gates and $`O(N+k)`$ live qubits, including the $`O(\log N)`$ shift and counter workspace. The construction uses $`N`$ simultaneous unknown phase calls and no protected stored program. These gate bounds use arbitrary wire pairs and ideal known real-angle rotations. Hardware routing and approximate rotation synthesis require a separate error and cost analysis.
+
+## Retrieve every surviving gate after fixed loss
+
+For the [fixed-loss maximal-batch construction](fixed-loss.md), calculate the full-charge masses $`w_m=\binom Nm a_m/Z`$ and use the ordered-string rotations and Dicke transform [above](#prepare-the-graph-probe). Assign the class labels using the random permutation and apply the indicated controlled-Z gates. Query the $`N`$ probes once each in parallel. Only the classical assignment is kept separately through loss.
+
+1. Check the erased labels. If they are not the distinct unit vectors, declare failure. Otherwise undo all graph edges among the survivors. Split them into the $`L=2^t`$ label classes and perform an inverse Dicke transform and unary-to-binary conversion in each class. Write their sizes as $`s_x'`$ and their weight tuple as $`j=(j_x)_x`$. The integer vector $`X(j)`$ below is a binary sum, using the parity of each $`j_x`$.
+2. For hidden string $`b`$ in unit-vector order, the column of $`V_\ell`$ on tuple $`j`$ with $`\sum_x j_x=\ell`$ has the exact coefficient
+
+```math
+X(j)=\bigoplus_{x:j_x\ \mathrm{odd}}x,\qquad
+V_\ell(j,b)=(-1)^{b\cdot X(j)}
+ \sqrt{\frac{a_{\ell+|b|}}{Z}\prod_x\binom{s_x'}{j_x}} .
+```
+
+3. Compute the data weight $`\ell`$ coherently. For the finite layout use any $`\lambda`$ certified to satisfy $`\lambda vv^\dagger\preceq G_\ell`$ at every charge. For the asymptotic proof use $`\lambda=2^{-(t+1)}`$ once the interior row-sum bound reaches $`1/2`$. Extend the following row by zero on tuples with the wrong total weight.
+
+```math
+F_\ell=\sqrt{\lambda}\,v^\dagger G_\ell^+ V_\ell^\dagger .
+```
+
+4. On that data-weight control, reduce the normalized row to a common all-zero tuple label with two-level rotations. Rotate a flag on this label to put amplitude $`\lVert F_\ell\rVert`$ on success. All other labels have zero success amplitude. Uncompute the data counter and measure the flag. The successful tuple label is the same for every data weight. For hidden $`b`$ the amplitude $`\sqrt\lambda\,v_b`$ multiplies the desired phase on every data component. This preserves entanglement with an external reference.
+
+Each tuple appears in just one total-weight sector. Over all $`\ell`$ the number of nonzero row entries is at most $`\prod_x(s'_x+1)\le (N+1)^L`$. A row supported on $`r`$ labels can be reduced to one label in $`O(r)`$ two-level rotations, including moving its output to the common all-zero label. A controlled rotation on the tuple and data counter uses $`O_t(\log^2(N+1))`$ known elementary gates with reusable workspace, as in the [one-loss implementation](#filter-coherently-using-the-data-charge). Including Dicke transforms, graph gates, and charge counters gives $`O_t(N^2+(N+1)^{2^t}\log^2(N+1))`$ known gates and $`O_t(N+k)`$ live qubits. This is a direct compilation bound at fixed $`t`$ on arbitrary wire pairs. Real rotation angles are specified in the exact-control model.
+
+The finite table requires one classical tuple enumeration and binomial counts, and Gram matrices of dimension $`2^t`$ for each charge. The normalized Gram entries also follow from the character sums in the proof. The class assignment uses at most $`O(N\log N)`$ classical bits to store a permutation. It can be sampled by uniformly permuting a fixed multiset; conditional label probabilities for sequential sampling are the remaining class sizes divided by the remaining site count. Exact random choices are part of the shared-classical-randomness model.

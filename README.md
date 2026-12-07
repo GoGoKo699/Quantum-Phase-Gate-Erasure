@@ -19,12 +19,15 @@ With one flagged erasure and the full batch $`k=N-1`$, the optimal success proba
 
 For $`k=N-1-s`$ with $`s=o(N)`$, the optimal success after one flagged loss is asymptotic to $`(s+1)/(N\ln[N/(s+1)])`$. A graph probe with truncated charge weights and a filter for several charge shifts attains the law. Every product preparation has at most $`\exp[-N\ln 2+o(N)]`$ success. [Near-maximal batch](science/near-maximal-batch.md)
 
+When all $`N-t`$ survivors are requested as gates, two fixed losses give optimal success of order $`1/(N\ln N)`$. For each fixed $`t\ge3`$ the order is $`N^{-\lceil t/2\rceil}`$. A weighted graph probe and a filter controlled by the delayed data's weight attain these orders. The receiver uses the flagged positions and counts every rejected layout in the success probability. [Fixed-loss proof](science/fixed-loss.md) · [Circuit and costs](science/implementation.md#retrieve-every-surviving-gate-after-fixed-loss)
+
 | Case | Exact accepted operation |
 | --- | --- |
 | Ten queries, one arbitrary erased probe, two output gates | Two five-probe blocks achieve $`p=2/3`$ on every erasure pattern. |
 | Same budgets with product probes | Every product-probe strategy has $`p\le 84883/131072\approx64.76\%`$ in the worst case, even with joint decoding. |
 | Eight queries, one arbitrary erased probe, seven output gates | The graph circuit succeeds with probability $`15/383`$. Product probes achieve at most $`1/128`$. |
 | Eight queries, one arbitrary erased probe, six output gates | Two graph shifts give success $`30/383`$. Product probes give at most $`\sqrt{14}/64`$. |
+| Sixteen queries, two fixed erased probes, fourteen output gates | The graph filter succeeds with probability at least $`90200/78898617`$ on every fixed pair, compared with the product optimum $`1/16384`$. |
 | General budgets | The intact-block decoder attains the optimal worst-case failure order. |
 
 ## Run the storage and retrieval circuit
@@ -49,6 +52,7 @@ For a near-maximal batch, the [multi-shift circuit](science/implementation.md#re
 | Why can intact blocks implement the exact joint gate? | [Construction and converse](science/proof.md) |
 | What is the success law when the batch uses all surviving charges? | [Maximal batch after one erasure](science/maximal-batch.md) |
 | What changes when the batch is slightly smaller? | [Near-maximal batch and product benchmark](science/near-maximal-batch.md) |
+| What changes with a second, third or fourth lost probe at full batch size? | [Success for fixed loss counts](science/fixed-loss.md) |
 | How do known gates implement the receiver? | [Circuit and resource account](science/implementation.md) |
 | Which ideas come from phase storage and lossy metrology? | [Related work](references/RELATED_WORK.md) |
 | How do I reproduce the finite cases? | [Verification](verification/README.md) |
