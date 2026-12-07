@@ -38,3 +38,5 @@ One can constrain entanglement depth by allowing mixtures of products over block
 The [maximal-batch theorem](maximal-batch.md) specializes to one erased probe and $`k=N-1`$, with the same timeline, unrestricted probe entanglement and exactness criterion. The [near-maximal law](near-maximal-batch.md) uses the same interface for $`k=N-1-s`$ with $`s=o(N)`$.
 
 A reusable protected program would define a different storage task. Likewise, if data could be encoded before the calls, a covariant erasure code could carry the data through the phase operation. Here the data are independent of the storage procedure and are supplied only at retrieval. See [related work](../references/RELATED_WORK.md).
+
+For the [fixed-loss maximal batch](fixed-loss.md), hold the integer $`t`$ constant as $`N`$ grows and set $`k=N-t`$. A single preparation protocol works for every fixed erased set. Its phase-independent random layout is averaged into the success probability for each such set, and the decoder has the layout and erased positions. A loss selector that chooses the positions after seeing the random layout is outside this guarantee.

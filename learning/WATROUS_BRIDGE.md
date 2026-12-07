@@ -62,3 +62,9 @@ Use §2.1.3 to expand the erased port in its address basis, then apply §3.1 to 
 In [flagged marked-address search](../science/flagged-search.md), identify where the protected register enters each hidden-branch inner product. Explain why certain classical outputs and coherent recovery of a superposition impose different conditions on the erased port. Use [M17](MILESTONES.md#m17-the-mixed-survivor-program) for the shared reduction and [M29](MILESTONES.md#m29-implementation-attribution-and-limits) for the resource comparison.
 
 Follow the [30 milestones](MILESTONES.md) for the dependency order, the [worked example](WORKED_EXAMPLE.md) for a finite run, or the [science index](../science/README.md) for the exact statements and resource accounting.
+
+## More than one unobserved bit
+
+Use §§2.1.3 and 2.2.2 to expand the partial trace into four hidden strings after two losses. For a given data charge, each string produces a different program vector. A common contraction must give each hidden string the same response across **all data charges**. Its response may depend on the hidden string. This distinction explains why no measurement of the erased bits is needed. In the [fourteen-gate example](WORKED_EXAMPLE.md#fourteen-gates-after-two-losses), track the zero-charge and full-charge data components of a superposition entangled with a reference through the same filter.
+
+At three losses, list each hidden string's number of ones and zeros. At least one of these counts reaches two. Relate this observation to the two charge endpoints in the [fixed-loss proof](../science/fixed-loss.md#the-information-in-the-lost-string).

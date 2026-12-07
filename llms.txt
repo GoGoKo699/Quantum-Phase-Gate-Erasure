@@ -7,6 +7,7 @@
 - [Proof](science/proof.md): pure charge-window retrieval, uniform planned block preparation, random-subset sampling converse, and finite separation from product probes.
 - [Maximal batch](science/maximal-batch.md) resolves the optimal success for one flagged erasure and the full late-data batch. It includes the fixed-probe Gram test and the attaining graph probe.
 - [Near-maximal batch](science/near-maximal-batch.md) generalizes the Gram test to multiple shifts and proves the leading success and product-probe exponent when the excess survivor count is sublinear.
+- [Fixed loss at full width](science/fixed-loss.md) gives the maximal-batch success orders for each fixed loss count, the unconditional graph-and-filter construction, and its product benchmark.
 - [Circuit](science/implementation.md): known-gate construction and explicit resource accounting.
 - [Related work](references/RELATED_WORK.md): inherited lossless phase storage, comparisons with noisy gate reuse, gate replication and covariant erasure.
 - [Worked example](learning/WORKED_EXAMPLE.md): run through one loss and two output gates.
