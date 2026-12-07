@@ -59,7 +59,7 @@ a_m=\max_{\substack{0\le q\le t\\0\le m-q\le n}}
 Z=\sum_{m=0}^N\binom Nm a_m .
 ```
 
-Give each full-register basis string of weight $`m`$ the positive amplitude $`\sqrt{a_m/Z}`$ before applying the graph gates and the queries. The maximum ensures that every branch has sufficient mass at every survivor charge. Reflection gives $`a_{N-m}=a_m`$. Also $`a_j=R_j`$ for $`0\le j\le t`$. The term $`q=j`$ attains this value. For $`q<j`$, put $`d=j-q`$ and use $`R_q/R_j\le (N/(2t))^d\le\binom nd`$. The latter inequality follows from $`\binom nd\ge(n/d)^d`$ and $`n\ge N/2`$.
+Give each full-register basis string of weight $`m`$ the positive amplitude $`\sqrt{a_m/Z}`$ before applying the graph gates and the queries. The maximum ensures that every branch has sufficient mass at every survivor charge. Reflection gives $`a_{N-m}=a_m`$. Also $`a_j=R_j`$ for $`0\le j\le t`$. The term $`q=j`$ attains this value. For $`q\lt j`$, put $`d=j-q`$ and use $`R_q/R_j\le (N/(2t))^d\le\binom nd`$. The latter inequality follows from $`\binom nd\ge(n/d)^d`$ and $`n\ge N/2`$.
 
 ## A filter that preserves the whole batch
 
@@ -71,7 +71,7 @@ At an interior charge write $`D_\ell=\mathrm{diag}(G_\ell)`$. Its entry for $`b`
 c_\ell(d)=\frac{[z^\ell](1-z)^d(1+z)^{n-d}}{\binom n\ell}.
 ```
 
-Every such $`d`$ is $`n/2+O_t(1)`$. For uniform control over $`1\le\ell<n`$, average the sign character over all $`d`$-element subsets of the sites. The resulting function on the binary cube equals $`c_\ell(d)`$ on strings of weight $`\ell`$. Orthogonality of distinct cube characters gives
+Every such $`d`$ is $`n/2+O_t(1)`$. For uniform control over $`1\le\ell\lt n`$, average the sign character over all $`d`$-element subsets of the sites. The resulting function on the binary cube equals $`c_\ell(d)`$ on strings of weight $`\ell`$. Orthogonality of distinct cube characters gives
 
 ```math
 \sum_{\ell=0}^n\binom n\ell c_\ell(d)^2
