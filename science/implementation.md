@@ -21,7 +21,7 @@ C_r(s)=\sum_{j=0}^{L}C_{r-1}(s-j).
 For each total $`M`$, a controlled unitary prepares the uniform superposition of its label tuples. Start a work register with remainder $`s=M`$. With $`r`$ labels left and $`C_r(s)>0`$, prepare the next label $`j`$ with real nonnegative amplitude $`\sqrt{C_{r-1}(s-j)/C_r(s)}`$, then subtract $`j`$ from the remainder. The amplitudes telescope and the remainder returns to zero. The inverse of this circuit, controlled by $`M`$, erases the individual labels coherently and leaves the charge state
 
 ```math
-\sum_{M=0}^{T}\sqrt{\frac{C_R(M)}{(L+1)^R}} e^{iM\phi}|M\rangle.
+\sum_{M=0}^{T}\left[\frac{C_R(M)}{(L+1)^R}\right]^{1/2} e^{iM\phi}|M\rangle.
 ```
 
 The table can be computed in $`O(R^2L)`$ classical integer additions and subtractions using a sliding sum. Each entry has at most $`1+R\log_2(L+1)`$ bits. A binary tree uses at most $`L`$ rotations for each controlled label preparation. There are at most $`rL+1`$ possible remainders at step $`r`$, giving $`O(T^2)`$ rotations. The equality and prefix controls contribute $`O(\log(T+1))`$ gates per rotation using reusable work qubits.
@@ -31,7 +31,7 @@ The table can be computed in $`O(R^2L)`$ classical integer additions and subtrac
 For a requested batch of $`k\geq1`$ phase gates, reversibly compute the data Hamming weight $`s`$ and replace program charge $`M`$ with $`m=M-s`$. A modular register of width sufficient to represent $`T+k+1`$ distinct values separates negative differences from the accepted range. If $`0\leq m\leq T-k`$, rotate a flag from $`0`$ with amplitude on $`1`$ given by
 
 ```math
-\sqrt{\frac{\min\{C_R(m),C_R(m+k)\}}{C_R(m+s)}}.
+\left[\frac{\min\{C_R(m),C_R(m+k)\}}{C_R(m+s)}\right]^{1/2}.
 ```
 
 Otherwise leave the flag at $`0`$. If $`k>T`$, this decoder always rejects. The count profile is symmetric and unimodal since discrete uniform sequences are symmetric and unimodal and convolution preserves that property. Therefore the numerator is the smallest count in the window $`m,\ldots,m+k`$ and the rotation is well defined. Uncompute the weight and measure the flag and $`m`$. On success the amplitude for data weight $`s`$ includes $`e^{i(m+s)\phi}`$, multiplied by a factor independent of $`s`$. For a given $`m`$, the factor $`e^{im\phi}`$ is global. The data channel is $`U_\phi^{\otimes k}`$, including when the data are entangled with a reference. The success probability is
@@ -68,10 +68,10 @@ From the lost position, undo every controlled-Z whose endpoints survive. Split t
 
 ```math
 v_{b,\ell}(j)
-=(-1)^{bj}\sqrt{
+=(-1)^{bj}\left[
   \frac{w_{\ell+b}\binom Dj\binom{n-D}{\ell-j}}
        {\binom N{\ell+b}}
- }.
+ \right]^{1/2}.
 ```
 
 Terms outside the allowed weights are zero. The two groups' Dicke decompositions justify this compression for both hidden branches, so the decoder uses only the erased position.
@@ -108,7 +108,7 @@ For the [fixed-loss maximal-batch construction](fixed-loss.md), calculate the fu
 ```math
 X(j)=\bigoplus_{x:j_x\ \mathrm{odd}}x,\qquad
 V_\ell(j,b)=(-1)^{b\cdot X(j)}
- \sqrt{\frac{a_{\ell+|b|}}{Z}\prod_x\binom{s_x'}{j_x}} .
+ \left[\frac{a_{\ell+|b|}}{Z}\prod_x\binom{s_x'}{j_x}\right]^{1/2} .
 ```
 
 3. Compute the data weight $`\ell`$ coherently. For the finite layout use any $`\lambda`$ certified to satisfy $`\lambda vv^\dagger\preceq G_\ell`$ at every charge. For the asymptotic proof use $`\lambda=2^{-(t+1)}`$ once the interior row-sum bound reaches $`1/2`$. Extend the following row by zero on tuples with the wrong total weight.

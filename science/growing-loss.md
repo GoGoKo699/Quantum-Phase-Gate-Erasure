@@ -71,7 +71,7 @@ Prepare this joint state before the unknown calls.
 
 ```math
 \sum_{\ell=0}^n
-\sqrt{\frac{R_{k_\ell}}Z}\,
+\sqrt{R_{k_\ell}/Z}\,
 |x_\ell\rangle |D_{h+k_\ell}^B\rangle
 ```
 
@@ -86,8 +86,8 @@ The data subspaces are orthogonal and each row has norm one, so their controlled
 To see why the label matters, fix a hidden string of weight $`q`$. An initial term indexed by $`s`$ can contribute only when $`x_s=x_\ell`$ and its surviving weight is $`\ell`$, forcing $`q=h+s-\ell`$. Feasible $`q`$ requires $`-h\le s-\ell\le u`$. The label condition therefore forces $`s=\ell`$ and $`q=h`$. For any one of those lost strings the Dicke amplitude cancels the preparation weight exactly.
 
 ```math
-\sqrt{\frac{R_k}{Z}}\,
-\sqrt{\frac{\binom bk}{\binom B{h+k}}}
+\sqrt{R_k/Z}\,
+\left[\frac{\binom bk}{\binom B{h+k}}\right]^{1/2}
 =\frac1{\sqrt Z}.
 ```
 

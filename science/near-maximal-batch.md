@@ -99,7 +99,7 @@ For a pure product preparation, at each erased position the survivor is a pure p
 
 ```math
 \sqrt{w_jw_{j+k}}
- \le 2^{-k}\sqrt{\binom nj\binom n{s-j}}.
+ \le 2^{-k}\left[\binom nj\binom n{s-j}\right]^{1/2}.
 ```
 
 The arithmetic-geometric mean inequality then gives $`p^*_{\mathrm{prod}}\le 2^{-k}\sum_{j=0}^s\binom nj`$. Its logarithm is at most $`-N\ln 2+o(N)`$ for $`s=o(N)`$. The fair product probe gives at least $`2^{-n}`$ because every charge has at least that mass and the first window suffices. The two inequalities match in the exponent. The upper bound applies to mixtures with known labels because the phase-average converse applies separately to each component.
