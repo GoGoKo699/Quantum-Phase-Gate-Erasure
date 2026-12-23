@@ -9,7 +9,7 @@ Let $`N`$ probes receive the same unknown qubit phase gate in parallel. Exactly 
 | $`t=2`$ | $`\Theta(1/(N\ln N))`$ |
 | Any fixed $`t\ge3`$ | $`\Theta_t(N^{-\lceil t/2\rceil})`$ |
 
-The first two rows follow from the [lossless formula](proof.md) and the [one-loss theorem](maximal-batch.md). The third loss reduces success to order $`N^{-2}`$. A fourth loss leaves this exponent unchanged. The proof below gives matching orders for each fixed loss count. Leading constants for $`t\ge2`$ and bounds uniform in a growing loss count remain open.
+The first two rows follow from the [lossless formula](proof.md) and the [one-loss theorem](maximal-batch.md). The third loss reduces success to order $`N^{-2}`$. A fourth loss leaves this exponent unchanged. The proof below gives matching orders for each fixed loss count. The [queried-label construction](growing-loss.md) sharpens the two-loss order to a leading constant of one, gives bounds uniform in growing loss counts and compiles with a quadratic gate bound. Leading constants at fixed $`t\ge3`$ remain open.
 
 The protocol charges every attempted run and uses a shared, phase-independent classical permutation. The guarantee holds for every fixed erased set, averaging over that permutation as allowed in the model. The locations are independent of the permutation. No stored quantum system is protected. The accepted operation is exact on the whole batch, including data entangled with a reference.
 

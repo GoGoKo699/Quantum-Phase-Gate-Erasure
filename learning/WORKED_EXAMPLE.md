@@ -77,3 +77,27 @@ Give sixteen probes the four label classes $`00,01,10,11`$ with sizes $`2,5,5,4`
 Prepare the [weighted graph probe](../science/fixed-loss.md#align-the-hidden-strings-at-both-endpoints). In each usable layout the surviving class sizes are $`2,4,4,4`$. At zero surviving charge all four hidden directions have positive sign. At full charge the surviving labels contain an even number of ones in each coordinate, so the four signs again agree. Their unnormalized **squared** target responses across hidden strings are $`(1/4,1,1,1/4)`$. The same row response works at all interior charges by the verified Gram inequalities.
 
 Now supply the fourteen data qubits entangled with a reference in the state proportional to $`|0^{14}\rangle|0\rangle_R+|1^{14}\rangle|1\rangle_R`$. For any fixed hidden string, the successful filter multiplies both terms by the same amplitude and the second term by the extra phase $`e^{14i\phi}`$. Discarding the hidden-string environment and measuring the success flag therefore preserves the relative phase with the reference. The same argument works for every pair of data charges. Including the rejected layouts, the certified success probability is $`90200/78898617`$, above the fair-product optimum $`1/16384`$. [Exact finite check](../verification/test_fixed_loss.py)
+
+## Two label qubits
+
+Compare the graph above with the [alternating label circuit](../science/growing-loss.md#two-losses-with-two-label-qubits) at the same sixteen calls, two fixed erasures and fourteen data qubits. Select two of the sixteen ordinary query sites uniformly to carry the labels. Exactly $`\binom{14}2`$ of the $`\binom{16}2`$ choices avoid both erasures, giving a usable layout with probability $`91/120`$. The other fourteen sites initially carry Dicke states. On a usable layout twelve of those sites survive.
+
+| Data weight | Label | Required surviving Dicke weight |
+| --- | --- | --- |
+| 0 | 00 | 0 |
+| 1, 3, …, 13 | 01 | Data weight minus one |
+| 2, 4, …, 12 | 10 | Data weight minus one |
+| 14 | 11 | 12 |
+
+The preparation uses one more Dicke excitation than the last column. For data weight one, the test selects label $`01`$ and zero surviving Dicke excitations. The original term with label $`01`$ and one Dicke excitation can pass if that excitation was lost. The next term with the same label starts with three Dicke excitations. Losing just two cannot reduce three to zero. This is why two alternating interior labels suffice.
+
+Follow the superposition of data weights one and fourteen. For hidden string $`01`$ the selected terms had original total charges two and fifteen. Their phase difference is $`13\phi`$, exactly the desired difference. The same holds for hidden string $`10`$, with both weights receiving the same positive amplitude $`1/\sqrt Z`$. Neither other hidden string contributes. The receiver clears the labels before reading the flag, so no record distinguishes the two data weights.
+
+Here $`Z=26H_{13}+28=1534073/13860`$. Including both passing strings and the layout factor gives
+
+```math
+p=\frac{91}{120}\frac{2}{Z}
+=\frac{21021}{1534073}.
+```
+
+This exceeds the earlier graph guarantee and the product optimum $`1/16384`$. Finite optimality at sixteen calls remains open.

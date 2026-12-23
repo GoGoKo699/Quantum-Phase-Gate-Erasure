@@ -2,7 +2,7 @@
 
 **Can a quantum program retain an unknown phase gate after some of its probes are lost?** The data arrive after the queries and the loss. The decoder sees which probes were erased and announces success or failure. On success it applies the exact phase gate to the entire data batch, including data entangled with an external reference.
 
-Prepare independent blocks of entangled probes in uniform superpositions over their excitation numbers. An unknown gate call on each probe writes its phase into that superposition. Discard blocks touched by an erasure and combine the intact blocks coherently. The decoder uses the surviving excitation numbers to apply the gate and herald exactness.
+Prepare independent blocks of entangled probes in uniform superpositions over their excitation numbers. An unknown gate call on each probe writes its phase into that superposition. Discard blocks touched by an erasure and combine the intact blocks coherently. The decoder uses the surviving excitation numbers to apply the gate and herald exactness. When every survivor must supply a gate, a second design uses a few of the queried qubits to label a superposition of excitation numbers.
 
 ## Main results
 
@@ -19,7 +19,16 @@ With one flagged erasure and the full batch $`k=N-1`$, the optimal success proba
 
 For $`k=N-1-s`$ with $`s=o(N)`$, the optimal success after one flagged loss is asymptotic to $`(s+1)/(N\ln[N/(s+1)])`$. A graph probe with truncated charge weights and a filter for several charge shifts attains the law. Every product preparation has at most $`\exp[-N\ln 2+o(N)]`$ success. [Near-maximal batch](science/near-maximal-batch.md)
 
-When all $`N-t`$ survivors are requested as gates, two fixed losses give optimal success of order $`1/(N\ln N)`$. For each fixed $`t\ge3`$ the order is $`N^{-\lceil t/2\rceil}`$. A weighted graph probe and a filter controlled by the delayed data's weight attain these orders. The receiver uses the flagged positions and counts every rejected layout in the success probability. [Fixed-loss proof](science/fixed-loss.md) · [Circuit and costs](science/implementation.md#retrieve-every-surviving-gate-after-fixed-loss)
+**Using every survivor.** Two flagged losses leave the same leading success $`1/(N\ln N)`$ as one. For fixed $`t\ge3`$ the success is of order $`N^{-\lceil t/2\rceil}`$. When $`t/N\to\tau`$ with $`0\lt\tau\lt1`$, the optimum $`p^\star`$ has the exact exponential rate
+
+```math
+\lim_{N\to\infty}\frac{-\ln p^\star}{N}
+=H(\tau/2)-\tau\ln2,
+```
+
+where $`H`$ is binary entropy in nats. This beats product probes exponentially. At the other extreme, with only $`o(\sqrt N)`$ survivors, the ratio of the optimum to fair-product success tends to one.
+
+The [proof for growing loss](science/growing-loss.md) also gives constant-factor bounds through $`t=O(N/\ln N)`$ for $`t\ge3`$. The [label circuit](science/implementation.md#use-queried-qubits-as-labels) uses $`O(N^2)`$ known gates. Every label qubit is queried and exposed to erasure. The [graph circuit](science/fixed-loss.md) gives an alternative for fixed losses.
 
 | Case | Exact accepted operation |
 | --- | --- |
@@ -27,7 +36,7 @@ When all $`N-t`$ survivors are requested as gates, two fixed losses give optimal
 | Same budgets with product probes | Every product-probe strategy has $`p\le 84883/131072\approx64.76\%`$ in the worst case, even with joint decoding. |
 | Eight queries, one arbitrary erased probe, seven output gates | The graph circuit succeeds with probability $`15/383`$. Product probes achieve at most $`1/128`$. |
 | Eight queries, one arbitrary erased probe, six output gates | Two graph shifts give success $`30/383`$. Product probes give at most $`\sqrt{14}/64`$. |
-| Sixteen queries, two fixed erased probes, fourteen output gates | The graph filter succeeds with probability at least $`90200/78898617`$ on every fixed pair, compared with the product optimum $`1/16384`$. |
+| Sixteen queries, any two erased probes, fourteen output gates | Two label qubits give $`21021/1534073`$ for each fixed pair, including all failed layouts. Product probes attain at most $`1/16384`$. |
 | General budgets | The intact-block decoder attains the optimal worst-case failure order. |
 
 ## Run the storage and retrieval circuit
@@ -44,6 +53,8 @@ For one flagged erasure and $`N-1`$ data qubits, prepare the [weighted Dicke sup
 
 For a near-maximal batch, the [multi-shift circuit](science/implementation.md#retrieve-a-near-maximal-batch) keeps the difference between the program charge and the data charge and erases the original charge labels before reading success. This preserves data coherences across charges while retaining several accepted shifts.
 
+For two losses, reserve two **ordinary query sites** chosen uniformly at random. Label the extreme data weights by $`00`$ and $`11`$ and alternate $`01`$ and $`10`$ on the interior weights. Entangle each label with a Dicke state on the other query sites. Reject if either label site is erased. Otherwise the data weight controls a joint test of the label and the surviving Dicke state. The same test amplitude survives for each data weight exactly when one of the two lost bits was occupied. [Work through the two labels](learning/WORKED_EXAMPLE.md#two-label-qubits).
+
 ## Read the science
 
 | Question | Start here |
@@ -53,6 +64,7 @@ For a near-maximal batch, the [multi-shift circuit](science/implementation.md#re
 | What is the success law when the batch uses all surviving charges? | [Maximal batch after one erasure](science/maximal-batch.md) |
 | What changes when the batch is slightly smaller? | [Near-maximal batch and product benchmark](science/near-maximal-batch.md) |
 | What changes with a second, third or fourth lost probe at full batch size? | [Success for fixed loss counts](science/fixed-loss.md) |
+| How fast does full-batch success vanish as losses grow? | [Queried labels and the exact exponential rate](science/growing-loss.md) |
 | How do known gates implement the receiver? | [Circuit and resource account](science/implementation.md) |
 | Which ideas come from phase storage and lossy metrology? | [Related work](references/RELATED_WORK.md) |
 | How do I reproduce the finite cases? | [Verification](verification/README.md) |
