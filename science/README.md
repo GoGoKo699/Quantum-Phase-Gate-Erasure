@@ -10,8 +10,9 @@ An intact probe program carries the unknown gate in the relative phase between i
 | Resolve success for one erasure and the maximal batch | [Hidden-branch Gram test and graph probe](maximal-batch.md) |
 | Resolve the near-maximal success law | [Several shifts, truncated charge weights and the product benchmark](near-maximal-batch.md) |
 | Resolve success with any fixed loss count at full batch width | [Endpoint bounds, graph probe and common filter](fixed-loss.md) |
+| Determine the exponential rate and the two-loss constant | [Ordinary labels, Dicke states and growing loss](growing-loss.md) |
 | Compile the receiver with known gates | [Circuit and resources](implementation.md) |
 | Relate exact storage to estimation, replication and recovery | [Related work](../references/RELATED_WORK.md) |
 | Compare exact retrieval with identification after loss | [Flagged marked-address search](flagged-search.md) |
 
-The same analytical bounds cover sparse, extensive and nearly complete loss. Exact success is possible when at least as many probes survive as there are output gates; success can still be small in that regime. The [ten-query example](../learning/WORKED_EXAMPLE.md) shows the receiver label and the cancellation of its global phase. The [verification route](../verification/README.md) checks finite algebra and exact examples.
+A different full-batch design labels each term inside the queried register. It accepts a balanced lost weight without observing any lost bit. Its proof counts every layout and compares with the exact product success across sparse, extensive and nearly complete loss. Exact success is possible when at least as many probes survive as there are output gates; success can still be small in that regime. The [ten-query example](../learning/WORKED_EXAMPLE.md) shows the receiver label and the cancellation of its global phase. The [verification route](../verification/README.md) checks finite algebra and exact examples.

@@ -68,3 +68,9 @@ Follow the [30 milestones](MILESTONES.md) for the dependency order, the [worked 
 Use §§2.1.3 and 2.2.2 to expand the partial trace into four hidden strings after two losses. For a given data charge, each string produces a different program vector. A common contraction must give each hidden string the same response across **all data charges**. Its response may depend on the hidden string. This distinction explains why no measurement of the erased bits is needed. In the [fourteen-gate example](WORKED_EXAMPLE.md#fourteen-gates-after-two-losses), track the zero-charge and full-charge data components of a superposition entangled with a reference through the same filter.
 
 At three losses, list each hidden string's number of ones and zeros. At least one of these counts reaches two. Relate this observation to the two charge endpoints in the [fixed-loss proof](../science/fixed-loss.md#the-information-in-the-lost-string).
+
+## From a partial trace to a measured success flag
+
+Use §§1.2.2, 2.1.3 and 2.3.1–2.3.2 in the [two-label calculation](WORKED_EXAMPLE.md#two-label-qubits). First count the layouts that avoid a fixed pair of erased positions. Then expand the lost subsystem in its computational basis. For either passing string, trace the controlled bras on data weights one and fourteen. Identify the sole measured bit and explain why the same output label is required on both weights.
+
+For [growing loss](../science/growing-loss.md), replace the pair by a sample of $`t`$ sites. Show that all $`q`$ marked sites enter this sample with probability $`\binom tq/\binom Nq`$. Apply the result separately to ones and zeros. The smaller endpoint population bounds each hidden response. Comparing their geometric mean with fair product probes explains why entangling the preparation helps so little when very few probes survive.

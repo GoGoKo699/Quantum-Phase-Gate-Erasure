@@ -5,7 +5,7 @@
 Use the [storage and retrieval model](model.md) with $`N`$ simultaneous phase queries, $`t`$ flagged probe erasures and $`k`$ delayed output uses. Let $`f^*_{N,t,k}`$ denote the infimum of worst-case failure probabilities, over the phase and erased set, for an exact accepted channel. Define
 
 ```math
-D_{N,t}=1+\sqrt{\frac{N(N-t)}{t+1}}.
+D_{N,t}=1+\left[\frac{N(N-t)}{t+1}\right]^{1/2}.
 ```
 
 Uniformly over integers $`N\ge1`$, $`0\le t\le N`$ and $`k\ge1`$, there are absolute positive constants $`c,C`$ such that
@@ -21,7 +21,7 @@ With no erasures the exact optimum is $`f^*_{N,0,k}=\min\{1,k/(N+1)\}`$. With er
 There is also a matching entanglement-depth tradeoff. Call a probe $`d`$-producible if it is a mixture of pure states, each a product over blocks of at most $`d`$ sites. Allow the receiver to know the mixture component and its partition. For $`1\le d\le N`$ replace $`D_{N,t}`$ in the two-sided bound by
 
 ```math
-D_{N,t,d}=1+\sqrt{(N-t)\min\!\left\{d,\frac{N}{t+1}\right\}}.
+D_{N,t,d}=1+\left[(N-t)\min\!\left\{d,\frac{N}{t+1}\right\}\right]^{1/2}.
 ```
 
 Thus depth helps until it reaches order $`N/(t+1)`$. Depth one already attains the optimal order when a constant fraction of sites is lost. This statement concerns failure in the exact-channel task. An order-one failure bound leaves room for different success probabilities at large $`k`$. The [near-maximal theorem](near-maximal-batch.md) resolves that success scale for one flagged erasure.

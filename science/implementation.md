@@ -21,7 +21,7 @@ C_r(s)=\sum_{j=0}^{L}C_{r-1}(s-j).
 For each total $`M`$, a controlled unitary prepares the uniform superposition of its label tuples. Start a work register with remainder $`s=M`$. With $`r`$ labels left and $`C_r(s)>0`$, prepare the next label $`j`$ with real nonnegative amplitude $`\sqrt{C_{r-1}(s-j)/C_r(s)}`$, then subtract $`j`$ from the remainder. The amplitudes telescope and the remainder returns to zero. The inverse of this circuit, controlled by $`M`$, erases the individual labels coherently and leaves the charge state
 
 ```math
-\sum_{M=0}^{T}\sqrt{\frac{C_R(M)}{(L+1)^R}} e^{iM\phi}|M\rangle.
+\sum_{M=0}^{T}\left[\frac{C_R(M)}{(L+1)^R}\right]^{1/2} e^{iM\phi}|M\rangle.
 ```
 
 The table can be computed in $`O(R^2L)`$ classical integer additions and subtractions using a sliding sum. Each entry has at most $`1+R\log_2(L+1)`$ bits. A binary tree uses at most $`L`$ rotations for each controlled label preparation. There are at most $`rL+1`$ possible remainders at step $`r`$, giving $`O(T^2)`$ rotations. The equality and prefix controls contribute $`O(\log(T+1))`$ gates per rotation using reusable work qubits.
@@ -31,7 +31,7 @@ The table can be computed in $`O(R^2L)`$ classical integer additions and subtrac
 For a requested batch of $`k\geq1`$ phase gates, reversibly compute the data Hamming weight $`s`$ and replace program charge $`M`$ with $`m=M-s`$. A modular register of width sufficient to represent $`T+k+1`$ distinct values separates negative differences from the accepted range. If $`0\leq m\leq T-k`$, rotate a flag from $`0`$ with amplitude on $`1`$ given by
 
 ```math
-\sqrt{\frac{\min\{C_R(m),C_R(m+k)\}}{C_R(m+s)}}.
+\left[\frac{\min\{C_R(m),C_R(m+k)\}}{C_R(m+s)}\right]^{1/2}.
 ```
 
 Otherwise leave the flag at $`0`$. If $`k>T`$, this decoder always rejects. The count profile is symmetric and unimodal since discrete uniform sequences are symmetric and unimodal and convolution preserves that property. Therefore the numerator is the smallest count in the window $`m,\ldots,m+k`$ and the rotation is well defined. Uncompute the weight and measure the flag and $`m`$. On success the amplitude for data weight $`s`$ includes $`e^{i(m+s)\phi}`$, multiplied by a factor independent of $`s`$. For a given $`m`$, the factor $`e^{im\phi}`$ is global. The data channel is $`U_\phi^{\otimes k}`$, including when the data are entangled with a reference. The success probability is
@@ -68,10 +68,10 @@ From the lost position, undo every controlled-Z whose endpoints survive. Split t
 
 ```math
 v_{b,\ell}(j)
-=(-1)^{bj}\sqrt{
+=(-1)^{bj}\left[
   \frac{w_{\ell+b}\binom Dj\binom{n-D}{\ell-j}}
        {\binom N{\ell+b}}
- }.
+ \right]^{1/2}.
 ```
 
 Terms outside the allowed weights are zero. The two groups' Dicke decompositions justify this compression for both hidden branches, so the decoder uses only the erased position.
@@ -108,7 +108,7 @@ For the [fixed-loss maximal-batch construction](fixed-loss.md), calculate the fu
 ```math
 X(j)=\bigoplus_{x:j_x\ \mathrm{odd}}x,\qquad
 V_\ell(j,b)=(-1)^{b\cdot X(j)}
- \sqrt{\frac{a_{\ell+|b|}}{Z}\prod_x\binom{s_x'}{j_x}} .
+ \left[\frac{a_{\ell+|b|}}{Z}\prod_x\binom{s_x'}{j_x}\right]^{1/2} .
 ```
 
 3. Compute the data weight $`\ell`$ coherently. For the finite layout use any $`\lambda`$ certified to satisfy $`\lambda vv^\dagger\preceq G_\ell`$ at every charge. For the asymptotic proof use $`\lambda=2^{-(t+1)}`$ once the interior row-sum bound reaches $`1/2`$. Extend the following row by zero on tuples with the wrong total weight.
@@ -122,3 +122,15 @@ F_\ell=\sqrt{\lambda}\,v^\dagger G_\ell^+ V_\ell^\dagger .
 Each tuple appears in just one total-weight sector. Over all $`\ell`$ the number of nonzero row entries is at most $`\prod_x(s'_x+1)\le (N+1)^L`$. A row supported on $`r`$ labels can be reduced to one label in $`O(r)`$ two-level rotations, including moving its output to the common all-zero label. A controlled rotation on the tuple and data counter uses $`O_t(\log^2(N+1))`$ known elementary gates with reusable workspace, as in the [one-loss implementation](#filter-coherently-using-the-data-charge). Including Dicke transforms, graph gates, and charge counters gives $`O_t(N^2+(N+1)^{2^t}\log^2(N+1))`$ known gates and $`O_t(N+k)`$ live qubits. This is a direct compilation bound at fixed $`t`$ on arbitrary wire pairs. Real rotation angles are specified in the exact-control model.
 
 The finite table requires one classical tuple enumeration and binomial counts, and Gram matrices of dimension $`2^t`$ for each charge. The normalized Gram entries also follow from the character sums in the proof. The class assignment uses at most $`O(N\log N)`$ classical bits to store a permutation. It can be sampled by uniformly permuting a fixed multiset; conditional label probabilities for sequential sampling are the remaining class sizes divided by the remaining site count. Exact random choices are part of the shared-classical-randomness model.
+
+## Use queried qubits as labels
+
+The [full-batch receiver for growing loss](growing-loss.md#a-label-carried-by-the-queried-probes) has one row for each data weight. Its cost stays quadratic in $`N`$ as $`t`$ grows. Use exact real rotations, arbitrary wire pairs and the [Dicke transform](../references/RELATED_WORK.md#circuits-for-the-maximal-batch).
+
+1. Choose $`a`$ label positions uniformly, using two positions for the [alternating two-loss circuit](growing-loss.md#two-losses-with-two-label-qubits) or $`\lceil\log_2(n+1)\rceil`$ for the [general circuit](growing-loss.md#a-uniform-normalization-bound). Sampling distinct indices without replacement takes $`O(a\log(N+1))`$ classical bits for the resulting list. Share the list with the receiver. All label sites belong to the $`N`$ queried, erasable probes.
+2. Prepare the index $`\ell`$ on a temporary ordered string $`1^\ell0^{n-\ell}`$ with probabilities $`R_{k_\ell}/Z`$ by the [successive rotations](#prepare-the-graph-probe). For each possible index use its string boundary as a control to write $`x_\ell`$ and the ordered string of weight $`h+k_\ell`$ onto the probes. Handle the two endpoints with a single control. Clear the temporary index by computing the probe weight, subtracting $`h`$ and flipping the first $`\ell`$ bits of the temporary string. Reverse the counter computation. Apply one Dicke transform on the $`B`$ nonlabel probes. The temporary workspace is now free. Call the unknown phase gate once on each of the $`N`$ probes in parallel.
+3. On receiving the erasures, reject if a label site was lost. Otherwise apply the inverse Dicke transform on the $`b`$ surviving nonlabel sites. Coherently count the data ones. Controlled on the count $`\ell`$, XOR the expected $`x_\ell`$ and the ordered string of weight $`k_\ell`$ into their respective survivor registers. Uncompute the data count. Accept exactly on the all-zero survivor string. This implements the prescribed bra without recording which weight passed. Any unused outcome is failure.
+
+The two Dicke transforms cost $`O(N^2)`$ known gates. The writes and XORs need $`O(N)`$ bit operations per index using a reusable equality flag. Binary counters and decoding their values cost $`O(N\log(N+1))`$ gates with reversible comparisons. Altogether this uses $`O(N^2)`$ known elementary gates and $`O(N)`$ live qubits, including the late data. No quantum register survives outside the queried sites. Use identity transforms on empty registers.
+
+The layout and tables are classical. At most $`O(N)`$ preparation ratios are needed. Their square roots and the Dicke rotations specify the gates. The binomials have $`O(N)`$ bits each and a product of the $`n+1`$ denominators has $`O(N^2)`$ bits, so even direct common-denominator arithmetic is polynomial in bit cost. Gate counts exclude classical preprocessing and hardware routing. Rounding these rotations to a finite gate set can change the conditional channel.
