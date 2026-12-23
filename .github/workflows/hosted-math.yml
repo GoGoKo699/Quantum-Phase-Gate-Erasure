@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '324462a31ff4b96d2a2b0b5d67eb206e407ddcc4'
+      CAPTURE_REVISION: '7a01971c0aefb8c176706101fc0d1d01746e2663'
       PROOF_PAGE: 'science/growing-loss.md'
     steps:
       - name: Check out validation helper source
