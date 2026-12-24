@@ -169,4 +169,4 @@ This is strictly below the product exponent $`(1-\tau)\ln2`$ since $`H(\tau/2)\l
 
 - **Few survivors.** The geometric-mean converse gives $`-\ln p^\star=n\ln2+O(n(n+1)/N)`$. For $`n=o(N)`$ fair probes attain the leading exponent. For $`n=o(\sqrt N)`$ even the success ratio tends to one.
 
-The optimum prefactor for fixed $`t\ge3`$ and the subexponential correction at a fixed positive loss fraction remain unresolved. The layout guarantee applies to each fixed erased set independent of the random label placement. A selector that sees the layout first could erase a label with certainty.
+The optimum prefactor for fixed $`t\ge3`$ and the subexponential correction at a fixed positive loss fraction remain unresolved. The layout guarantee applies to each fixed erased set independent of the random label placement. A selector that sees this layout first could erase a label with certainty. The [visible-layout theorem](visible-layout.md) optimizes over **all** probes under that timing and gives a fixed construction for every pattern.

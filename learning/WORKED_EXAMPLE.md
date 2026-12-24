@@ -101,3 +101,18 @@ p=\frac{91}{120}\frac{2}{Z}
 ```
 
 This exceeds the earlier graph guarantee and the product optimum $`1/16384`$. Finite optimality at sixteen calls remains open.
+
+## Four calls with a visible layout
+
+Pair the four sites as $`(1,2)`$ and $`(3,4)`$. Give equal amplitude $`1/\sqrt{12}`$ to every string of weight zero, one, three or four and to the two paired strings `1100` and `0011`. Apply the four parallel calls. Let the selector erase site 1 while knowing this design. The survivor order is 2, 3, 4.
+
+| Data weight | Select on survivors | Completion if lost bit is 0 | Completion if lost bit is 1 |
+| --- | --- | --- | --- |
+| 0 | `000` | `0000` | `1000` |
+| 1 | `100` | `0100` | `1100` |
+| 2 | `011` | `0011` | `1011` |
+| 3 | `111` | `0111` | `1111` |
+
+All eight completions occur in the superposition. The lost bit remains unobserved. For example, attach a reference to a superposition of the weight-one and weight-two data strings `100` and `011`. In the first completion column the respective phase powers are one and two. In the second they are two and three. The relative phase is $`e^{i\phi}`$ in both cases. The filter clears the surviving program and the data-weight counter before reading the flag.
+
+Each lost bit value contributes $`1/12`$ to success. Relabeling the pairs works for any lost site. To bound any strategy, use the [outer-layer inequality](../science/visible-layout.md#a-finite-upper-bound-for-two-or-more-excess-survivors). The weights zero, one, three and four together must cost at least $`5p`$ for worst-case success $`p`$. For weight two, add the response for lost zero at survivor charge two and lost one at survivor charge one. Together they require population at least $`p`$. Normalization gives $`6p\le1`$. The attained $`1/6`$ beats the general prefix design's $`1/7`$ and the best product probability $`1/8`$.

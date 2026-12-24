@@ -140,13 +140,13 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 **Central question.** Where does the unknown gate act, and when may processing depend on the loss flag?
 
-**Understanding target.** Order initial probe preparation, parallel interrogation, flagged erasure, arrival of the data, and retrieval. Identify the optimization over a universal probe preparation and flag-dependent decoders.
+**Understanding target.** Order initial probe preparation, parallel interrogation, flagged erasure, arrival of the data, and retrieval. Identify the optimization over a universal probe preparation and flag-dependent decoders. Distinguish a fixed erased set from a loss policy that sees all shared preparation labels before choosing positions.
 
 **Dependencies.** [M04](#m04-flagged-loss-and-reduction), [M05](#m05-late-data-and-an-external-reference), [M06](#m06-success-as-a-quantum-instrument), [M08](#m08-fourier-coefficients-of-phase-orbits), [M10](#m10-conditional-variance-and-sampling).
 
 **Conceptual connection.** The chronology identifies the protected information as a gate program. There is no opportunity to encode the late data or compress the program between interrogation and loss.
 
-**Source pointers.** [Operational model](../science/model.md) · [Science index](../science/README.md).
+**Source pointers.** [Operational model](../science/model.md) · [Science index](../science/README.md) · [Visible-layout model](../science/model.md#visible-layout).
 
 ## Phase II · Narrative and innovation
 
@@ -214,13 +214,13 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 **Central question.** How does an exact-gate constraint pass through partial trace?
 
-**Understanding target.** Expand the erased subsystem in its computational basis to obtain pure survivor components with angle-independent mixing probabilities. Use Choi positivity to apply exactness separately to their nonzero accepted branches.
+**Understanding target.** Expand the erased subsystem in its computational basis to obtain pure survivor components with angle-independent mixing probabilities. Use Choi positivity to apply exactness separately to their nonzero accepted branches. Purify a mixed probe and use the same row of the success matrix at every survivor charge, including the one-dimensional endpoints.
 
 **Dependencies.** [M04](#m04-flagged-loss-and-reduction), [M07](#m07-rank-one-in-the-choi-representation), [M12](#m12-the-charge-resolved-pure-program), [M14](#m14-the-overlap-bound).
 
 **Conceptual connection.** The proof can analyze conditional charge distributions even when the actual receiver cannot see which component represents the lost bits. The same expansion gives hidden-address components for finite marked-set discrimination, where supports for different marks must be orthogonal.
 
-**Source pointers.** [Scientific proof](../science/proof.md) · [Matrix optimization for a fixed probe](../science/near-maximal-batch.md#an-exact-matrix-optimization-for-a-fixed-probe).
+**Source pointers.** [Scientific proof](../science/proof.md) · [Matrix optimization for a fixed probe](../science/near-maximal-batch.md#an-exact-matrix-optimization-for-a-fixed-probe) · [Common response](../science/visible-layout.md#one-response-for-every-data-weight).
 
 ### M18 Failure as missing overlap
 
@@ -262,13 +262,13 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 **Central question.** Why does a random pattern in the proof bound a worst-case task?
 
-**Understanding target.** Combine the sampling mean-squared error, conditional variance and convexity bounds to lower bound average failure. Use that average to identify the worst-pattern constraint.
+**Understanding target.** Combine the sampling mean-squared error, conditional variance and convexity bounds to lower bound average failure. Use that average to identify the worst-pattern constraint. Compare the two possible orders of averaging over preparation labels and minimizing over patterns. Identify which order lets a selector erase a known label site.
 
 **Dependencies.** [M19](#m19-a-variance-to-window-bound), [M20](#m20-what-the-erased-sample-reveals).
 
 **Conceptual connection.** A mathematical average provides a certificate for adversarial flags without requiring the physical losses to be random.
 
-**Source pointers.** [Scientific proof](../science/proof.md) · [Operational model](../science/model.md).
+**Source pointers.** [Scientific proof](../science/proof.md) · [Operational model](../science/model.md) · [Visible layout](../science/visible-layout.md).
 
 ### M22 Build a uniform charge ladder
 
@@ -322,25 +322,25 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 **Central question.** What survives when losses are too extensive for large intact blocks?
 
-**Understanding target.** Use fair single-qubit probes to obtain a binomial charge width. Read the surviving charge range to identify when a joint exact gate has strictly positive success at all.
+**Understanding target.** Use fair single-qubit probes to obtain a binomial charge width. Read the surviving charge range to identify when a joint exact gate has strictly positive success at all. When the selector sees the layout and the batch uses every survivor, use neighboring swaps to show why a positive probe factors if at most one more site survives than is lost.
 
 **Dependencies.** [M16](#m16-the-exact-lossless-optimum), [M18](#m18-failure-as-missing-overlap), [M21](#m21-from-average-to-worst-pattern), [M25](#m25-from-convolution-to-an-attainable-failure-scale).
 
 **Conceptual connection.** The dense-loss construction completes the order bound. The exact feasibility threshold has a different meaning from a constant-order bound on failure.
 
-**Source pointers.** [Operational model](../science/model.md) · [Scientific proof](../science/proof.md).
+**Source pointers.** [Operational model](../science/model.md) · [Scientific proof](../science/proof.md) · [Outer layers](../science/visible-layout.md#why-a-positive-probe-must-factor-on-its-outer-layers).
 
 ### M27 Ten calls and two late data qubits
 
 **Central question.** Where does the finite product-probe advantage come from?
 
-**Understanding target.** Trace each retained Fourier label for the two-block example. Calculate the success probability, then apply the product-probe Fourier inequality with unequal local occupations allowed.
+**Understanding target.** Trace each retained Fourier label for the two-block example. Calculate the success probability, then apply the product-probe Fourier inequality with unequal local occupations allowed. For the four-call visible-layout example, pair the sites, sum both erased-bit branches and recover the matching upper bound from the five input weights.
 
 **Dependencies.** [M15](#m15-a-filter-that-attains-the-overlap), [M18](#m18-failure-as-missing-overlap), [M22](#m22-build-a-uniform-charge-ladder), [M23](#m23-discard-affected-blocks), [M26](#m26-dense-erasures-and-exact-feasibility).
 
 **Conceptual connection.** The worked separation shows what the entangled preparation buys at the same query count, loss pattern budget and joint gate guarantee.
 
-**Source pointers.** [Worked example](WORKED_EXAMPLE.md) · [Scientific proof](../science/proof.md) · [Verification](../verification/README.md).
+**Source pointers.** [Worked example](WORKED_EXAMPLE.md) · [Scientific proof](../science/proof.md) · [Verification](../verification/README.md) · [Four calls](WORKED_EXAMPLE.md#four-calls-with-a-visible-layout).
 
 ### M28 Choose the block size
 
@@ -358,22 +358,22 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 **Central question.** Which claims concern queries, circuits or other phase tasks?
 
-**Understanding target.** Separate the query budget from preparation, decoder rotations, and workspace. Compare delayed exact application with lossless programming, approximate replication, phase estimation and pre-encoded data recovery. In flagged marked-address search, distinguish the protected qutrit from the queried ports and compare classical identification with coherent recovery.
+**Understanding target.** Separate the query budget from preparation, decoder rotations, and workspace. Compare delayed exact application with lossless programming, approximate replication, phase estimation and pre-encoded data recovery. In flagged marked-address search, distinguish the protected qutrit from the queried ports and compare classical identification with coherent recovery. Explain how completion counts prepare the fixed prefix support without enumerating it, and identify where exact rotations are assumed.
 
 **Dependencies.** [M11](#m11-the-complete-experimental-timeline), [M16](#m16-the-exact-lossless-optimum), [M21](#m21-from-average-to-worst-pattern), [M26](#m26-dense-erasures-and-exact-feasibility), [M28](#m28-choose-the-block-size).
 
 **Conceptual connection.** The distinctions identify what the optimal scaling certifies and which assumptions allow its use in a device model.
 
-**Source pointers.** [Implementation](../science/implementation.md) · [Related work](../references/RELATED_WORK.md) · [Flagged marked-address search](../science/flagged-search.md).
+**Source pointers.** [Implementation](../science/implementation.md) · [Related work](../references/RELATED_WORK.md) · [Flagged marked-address search](../science/flagged-search.md) · [Fixed-layout resources](../science/visible-layout.md#resources).
 
 ### M30 The complete loss and batch law
 
 **Central question.** How does success depend on the number of missing queries and the slack between survivors and requested gates?
 
-**Understanding target.** Derive the Gram inequalities for each shift. Explain why the shifts can be accepted together, why the extreme charge spaces fix one common ray at full width, and why a truncated graph probe opens a two-dimensional filter for the retained interior shifts. Compare the harmonic upper bound with the graph construction, the product exponent, and the general failure law. For a full batch, use the numbers of ones and zeros in each lost string to explain why a third loss changes the exponent. For two losses, derive the alternating-label response and its harmonic normalization. For a growing loss count, turn the two endpoint ratios into a bound on the success exponent.
+**Understanding target.** Derive the Gram inequalities for each shift. Explain why the shifts can be accepted together, why the extreme charge spaces fix one common ray at full width, and why a truncated graph probe opens a two-dimensional filter for the retained interior shifts. Compare the harmonic upper bound with the graph construction, the product exponent, and the general failure law. For a full batch, use the numbers of ones and zeros in each lost string to explain why a third loss changes the exponent. For two losses, derive the alternating-label response and its harmonic normalization. For a growing loss count, turn the two endpoint ratios into a bound on the success exponent. With public labels, combine the outer and middle weights and the reflected-path count. Recover the larger loss exponent and the vanishing relative gain near half loss.
 
 **Dependencies.** [M16](#m16-the-exact-lossless-optimum), [M21](#m21-from-average-to-worst-pattern), [M25](#m25-from-convolution-to-an-attainable-failure-scale), [M26](#m26-dense-erasures-and-exact-feasibility), [M27](#m27-ten-calls-and-two-late-data-qubits), [M28](#m28-choose-the-block-size), [M29](#m29-implementation-attribution-and-limits).
 
 **Conceptual connection.** At the maximal batch size, discarding another probe removes an essential charge. A small gap between the survivor and data counts lets the receiver use several shifts. Discarding a small fraction of those shifts saves probe probability at the most costly charge tails. The remaining shifts yield the logarithmic law while preserving the data's reference. At full width a physical label selects a common erased weight. Its survival cost helps explain the difference between a finite guarantee and an asymptotic exponent.
 
-**Source pointers.** [Science index](../science/README.md) · [Maximal-batch theorem](../science/maximal-batch.md) · [Near-maximal law](../science/near-maximal-batch.md) · [Multi-shift graph circuit](../science/implementation.md#retrieve-a-near-maximal-batch) · [Fixed-loss hierarchy](../science/fixed-loss.md) · [Fourteen gates after two losses](WORKED_EXAMPLE.md#fourteen-gates-after-two-losses) · [Growing loss](../science/growing-loss.md) · [Two label qubits](WORKED_EXAMPLE.md#two-label-qubits) · [Verification](../verification/README.md).
+**Source pointers.** [Science index](../science/README.md) · [Maximal-batch theorem](../science/maximal-batch.md) · [Near-maximal law](../science/near-maximal-batch.md) · [Multi-shift graph circuit](../science/implementation.md#retrieve-a-near-maximal-batch) · [Fixed-loss hierarchy](../science/fixed-loss.md) · [Fourteen gates after two losses](WORKED_EXAMPLE.md#fourteen-gates-after-two-losses) · [Growing loss](../science/growing-loss.md) · [Two label qubits](WORKED_EXAMPLE.md#two-label-qubits) · [Verification](../verification/README.md) · [Visible-layout bounds](../science/visible-layout.md).

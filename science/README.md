@@ -11,6 +11,7 @@ An intact probe program carries the unknown gate in the relative phase between i
 | Resolve the near-maximal success law | [Several shifts, truncated charge weights and the product benchmark](near-maximal-batch.md) |
 | Resolve success with any fixed loss count at full batch width | [Endpoint bounds, graph probe and common filter](fixed-loss.md) |
 | Determine the exponential rate and the two-loss constant | [Ordinary labels, Dicke states and growing loss](growing-loss.md) |
+| Reveal the random layout before choosing losses | [Exact product threshold, fixed probe and finite bounds](visible-layout.md) |
 | Compile the receiver with known gates | [Circuit and resources](implementation.md) |
 | Relate exact storage to estimation, replication and recovery | [Related work](../references/RELATED_WORK.md) |
 | Compare exact retrieval with identification after loss | [Flagged marked-address search](flagged-search.md) |
