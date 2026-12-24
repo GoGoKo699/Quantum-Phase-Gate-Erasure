@@ -74,3 +74,11 @@ At three losses, list each hidden string's number of ones and zeros. At least on
 Use §§1.2.2, 2.1.3 and 2.3.1–2.3.2 in the [two-label calculation](WORKED_EXAMPLE.md#two-label-qubits). First count the layouts that avoid a fixed pair of erased positions. Then expand the lost subsystem in its computational basis. For either passing string, trace the controlled bras on data weights one and fourteen. Identify the sole measured bit and explain why the same output label is required on both weights.
 
 For [growing loss](../science/growing-loss.md), replace the pair by a sample of $`t`$ sites. Show that all $`q`$ marked sites enter this sample with probability $`\binom tq/\binom Nq`$. Apply the result separately to ones and zeros. The smaller endpoint population bounds each hidden response. Comparing their geometric mean with fair product probes explains why entangling the preparation helps so little when very few probes survive.
+
+## Which averages can the loss selector exploit?
+
+Use Section 1.2.2 to compare first averaging success over preparation labels at each fixed loss pattern with first minimizing over patterns at each label. In the [two-label experiment](WORKED_EXAMPLE.md#two-label-qubits), a fixed erased pair misses both labels with probability $`91/120`$. If the selector knows where the labels are, one targeted erasure suffices to force rejection of that design.
+
+Revisit Sections 2.1.3 and 2.2.2 for the [visible-layout proof](../science/visible-layout.md). Purify one fixed mixed probe and index the hidden columns by the erased bits and purification basis. For each hidden column, the accepted scalar must be the same at all charges. The scalar may change between columns. Use that freedom to choose a different survivor charge in each column when bounding the population of one total-weight layer. This is a proof technique, with no measurement of lost bits by the decoder.
+
+Finally use Sections 2.3.1–2.3.2 to check the [four-call filter](WORKED_EXAMPLE.md#four-calls-with-a-visible-layout). Verify that the selected unit rows act on orthogonal data sectors but leave a single success flag. Explain why preserving a record of the data weight would destroy the coherence in the example.

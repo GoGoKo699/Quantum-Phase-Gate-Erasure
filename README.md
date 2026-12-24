@@ -6,6 +6,8 @@ Prepare independent blocks of entangled probes in uniform superpositions over th
 
 ## Main results
 
+The default guarantee holds for every erased set chosen independently of the preparation's shared random labels. The [visible-layout result](science/visible-layout.md) lets the selector see the labels first.
+
 With $`N`$ parallel queries, any $`t`$ flagged erasures, and $`k`$ delayed data qubits, the smallest worst-case failure probability satisfies
 
 ```math
@@ -30,8 +32,17 @@ where $`H`$ is binary entropy in nats. This beats product probes exponentially. 
 
 The [proof for growing loss](science/growing-loss.md) also gives constant-factor bounds through $`t=O(N/\ln N)`$ for $`t\ge3`$. The [label circuit](science/implementation.md#use-queried-qubits-as-labels) uses $`O(N^2)`$ known gates. Every label qubit is queried and exposed to erasure. The [graph circuit](science/fixed-loss.md) gives an alternative for fixed losses.
 
+### If the selector sees the layout
+
+Request $`n=N-t`$ exact gates and reveal all shared preparation labels before choosing the losses. For $`n\le t+1`$, every fixed probe with positive success on all patterns must be a pure product. The optimum is $`2^{-n}`$. **Entanglement helps exactly when at least two more probes survive than are lost.** A fixed superposition of strings within $`t`$ bit flips of an initial run of ones beats product probes on every pattern in this regime. The receiver coherently selects a surviving prefix by data weight and heralds the joint gate.
+
+For $`t/N\to\tau`$ the visible-layout exponent is $`H(\min\{\tau,1/2\})-\tau\ln2`$ in nats per probe. This makes success exponentially smaller than with independent layouts at every fixed loss fraction strictly between zero and one. Within $`o(\sqrt N)`$ sites of equal survivor and loss counts, the ratio to product success tends to one. The [proof](science/visible-layout.md) gives both finite bounds and a sharper four-call receiver.
+
+### Finite examples
+
 | Case | Exact accepted operation |
 | --- | --- |
+| Four queries, one erased probe selected after seeing the layout, three output gates | A fixed twelve-string probe achieves the exact optimum $`1/6`$. Product probes achieve $`1/8`$. |
 | Ten queries, one arbitrary erased probe, two output gates | Two five-probe blocks achieve $`p=2/3`$ on every erasure pattern. |
 | Same budgets with product probes | Every product-probe strategy has $`p\le 84883/131072\approx64.76\%`$ in the worst case, even with joint decoding. |
 | Eight queries, one arbitrary erased probe, seven output gates | The graph circuit succeeds with probability $`15/383`$. Product probes achieve at most $`1/128`$. |
@@ -65,6 +76,7 @@ For two losses, reserve two **ordinary query sites** chosen uniformly at random.
 | What changes when the batch is slightly smaller? | [Near-maximal batch and product benchmark](science/near-maximal-batch.md) |
 | What changes with a second, third or fourth lost probe at full batch size? | [Success for fixed loss counts](science/fixed-loss.md) |
 | How fast does full-batch success vanish as losses grow? | [Queried labels and the exact exponential rate](science/growing-loss.md) |
+| What changes when the selector sees the preparation labels? | [Product threshold and visible-layout exponent](science/visible-layout.md) |
 | How do known gates implement the receiver? | [Circuit and resource account](science/implementation.md) |
 | Which ideas come from phase storage and lossy metrology? | [Related work](references/RELATED_WORK.md) |
 | How do I reproduce the finite cases? | [Verification](verification/README.md) |
@@ -79,7 +91,7 @@ The [science index](science/README.md) connects the results and their limits.
 
 ## Learn the result
 
-The educational anchor is John Watrous, *The Theory of Quantum Information* (2018). Start with the [Watrous bridge](learning/WATROUS_BRIDGE.md), follow the [ten-query worked example](learning/WORKED_EXAMPLE.md), or use the [30-milestone map](learning/MILESTONES.md).
+The educational anchor is John Watrous, *The Theory of Quantum Information* (2018). Start with the [Watrous bridge](learning/WATROUS_BRIDGE.md), follow the [ten-query experiment](learning/WORKED_EXAMPLE.md) or the [four-call receiver](learning/WORKED_EXAMPLE.md#four-calls-with-a-visible-layout), or use the [30-milestone map](learning/MILESTONES.md).
 
 ## Purpose and contact
 

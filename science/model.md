@@ -40,3 +40,14 @@ The [maximal-batch theorem](maximal-batch.md) specializes to one erased probe an
 A reusable protected program would define a different storage task. Likewise, if data could be encoded before the calls, a covariant erasure code could carry the data through the phase operation. Here the data are independent of the storage procedure and are supplied only at retrieval. See [related work](../references/RELATED_WORK.md).
 
 For the [fixed-loss maximal batch](fixed-loss.md), hold the integer $`t`$ constant as $`N`$ grows and set $`k=N-t`$. A single preparation protocol works for every fixed erased set. Its phase-independent random layout is averaged into the success probability for each such set, and the decoder has the layout and erased positions. A loss selector that chooses the positions after seeing the random layout is outside this guarantee.
+
+## Visible layout
+
+The [visible-layout variant](visible-layout.md) retains the same once-per-probe parallel calls, absence of protected memory, flagged sites and exact delayed channel. It requests $`k=n=N-t\ge1`$. Allow a loss policy $`S(r)`$ depending on the shared phase-independent preparation label $`r`$. The selector can use the known design and the observed label, with no measurement or hidden-state access. Require the accepted channel to be exact for every policy and phase. For a given strategy the success guarantee is
+
+```math
+ \inf_{\phi,\,S(\cdot)}
+ \mathbb{E}_r\,p_{r,S(r)}(\phi).
+```
+
+Here $`p_{r,S}(\phi)`$ is the acceptance probability on a maximally mixed test input. Exactness ensures input independence of the averaged probability, and the visible-layout proof gives the same property on almost every label. Optimizing over strategies gives $`p_{\mathrm{vis}}`$. This places the pattern choice inside the average over labels. An unrecorded preparation mixture is allowed, with no hidden label shared with the receiver.

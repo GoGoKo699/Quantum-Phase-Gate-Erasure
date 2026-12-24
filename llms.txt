@@ -9,6 +9,7 @@
 - [Near-maximal batch](science/near-maximal-batch.md) generalizes the Gram test to multiple shifts and proves the leading success and product-probe exponent when the excess survivor count is sublinear.
 - [Fixed loss at full width](science/fixed-loss.md) gives the maximal-batch success orders for each fixed loss count, the unconditional graph-and-filter construction, and its product benchmark.
 - [Growing loss](science/growing-loss.md) derives the sharp two-loss constant and the optimal full-batch exponential rate at a fixed loss fraction, using ordinary erasable labels. It bounds the product-probe ratio when few probes survive.
+- [Visible layout](science/visible-layout.md) lets losses depend on all public preparation labels. It proves the exact product threshold, fixed-layout exponent and four-call optimum. The [worked filter](learning/WORKED_EXAMPLE.md#four-calls-with-a-visible-layout) shows both hidden phases.
 - [Circuit](science/implementation.md): known-gate construction and explicit resource accounting.
 - [Related work](references/RELATED_WORK.md): inherited lossless phase storage, comparisons with noisy gate reuse, gate replication and covariant erasure.
 - [Worked example](learning/WORKED_EXAMPLE.md): run through one loss and two output gates.
