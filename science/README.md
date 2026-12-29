@@ -7,6 +7,7 @@ An intact probe program carries the unknown gate in the relative phase between i
 | Define the timing, controls and exact output | [Operational model](model.md) |
 | Use a pure program as a gate | [Charge-window receiver and optimality](proof.md) |
 | Compare a block design with all encodings | [Achievability, sampling converse and finite separation](proof.md) |
+| Determine the limiting exact success at square-root batch size | [Hypergeometric overlap, signed probe and product comparison](gaussian-window.md) |
 | Resolve success for one erasure and the maximal batch | [Hidden-branch Gram test and graph probe](maximal-batch.md) |
 | Resolve the near-maximal success law | [Several shifts, truncated charge weights and the product benchmark](near-maximal-batch.md) |
 | Resolve success with any fixed loss count at full batch width | [Endpoint bounds, graph probe and common filter](fixed-loss.md) |

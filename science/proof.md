@@ -26,6 +26,8 @@ D_{N,t,d}=1+\left[(N-t)\min\!\left\{d,\frac{N}{t+1}\right\}\right]^{1/2}.
 
 Thus depth helps until it reaches order $`N/(t+1)`$. Depth one already attains the optimal order when a constant fraction of sites is lost. This statement concerns failure in the exact-channel task. An order-one failure bound leaves room for different success probabilities at large $`k`$. The [near-maximal theorem](near-maximal-batch.md) resolves that success scale for one flagged erasure.
 
+For a fixed loss fraction below one half and a batch proportional to the square root of the query count, the [Gaussian success law](gaussian-window.md) resolves the constant probability left open by these order bounds. It sharpens the sampling converse below by choosing the window directly from the erased charge and implements the hidden-branch separation with a contraction.
+
 ## Exact retrieval from a pure program
 
 Let the supplied program have the pure phase orbit
