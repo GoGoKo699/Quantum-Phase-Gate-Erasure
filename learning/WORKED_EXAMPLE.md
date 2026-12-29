@@ -116,3 +116,32 @@ Pair the four sites as $`(1,2)`$ and $`(3,4)`$. Give equal amplitude $`1/\sqrt{1
 All eight completions occur in the superposition. The lost bit remains unobserved. For example, attach a reference to a superposition of the weight-one and weight-two data strings `100` and `011`. In the first completion column the respective phase powers are one and two. In the second they are two and three. The relative phase is $`e^{i\phi}`$ in both cases. The filter clears the surviving program and the data-weight counter before reading the flag.
 
 Each lost bit value contributes $`1/12`$ to success. Relabeling the pairs works for any lost site. To bound any strategy, use the [outer-layer inequality](../science/visible-layout.md#a-finite-upper-bound-for-two-or-more-excess-survivors). The weights zero, one, three and four together must cost at least $`5p`$ for worst-case success $`p`$. For weight two, add the response for lost zero at survivor charge two and lost one at survivor charge one. Together they require population at least $`p`$. Normalization gives $`6p\le1`$. The attained $`1/6`$ beats the general prefix design's $`1/7`$ and the best product probability $`1/8`$.
+
+## Separating two hidden strings
+
+A small example of the [square-root batch receiver](../science/gaussian-window.md) uses eight phase calls, one erased position and two delayed data qubits. Give each total weight from two through six probability 1/5, uniformly distributed inside that weight. Pair consecutive sites. Each pair of two ones contributes a minus sign to its string.
+
+After any erasure, retain survivor weights $`j=2,3,4,5`$ coherently. At each weight there are two possible normalized sign columns, $`u_0,u_1`$, for the erased bit. Their signs differ exactly when the erased site's partner is one. A fraction $`j/7`$ of strings has this property, so
+
+```math
+c_j=\langle u_0,u_1\rangle=1-2j/7 .
+```
+
+The smaller Gram eigenvalue is $`1-|c_j|`$, at least $`4/7`$. Take the two dual rows with bras
+
+```math
+\sqrt{4/7}\,
+\frac{\langle u_q|-c_j\langle u_{1-q}|}{1-c_j^2},
+\qquad q=0,1 .
+```
+
+Each row kills the other column and responds with the same square-root factor to its own. The eigenvalue bound makes the two rows together a contraction. This calculation is why an ordinary overlap measurement would be insufficient.
+
+Before multiplying by the filter's probability factor, the masses across survivor weights are as follows. Each entry includes the probability of the corresponding hidden bit.
+
+| Erased bit | Weight 2 | Weight 3 | Weight 4 | Weight 5 |
+| --- | --- | --- | --- | --- |
+| 0 | 6/40 | 5/40 | 4/40 | 3/40 |
+| 1 | 3/40 | 4/40 | 5/40 | 6/40 |
+
+For two requested gates each accepted shift must cover three consecutive weights. In the first row the two minima are 4/40 and 3/40. The second row reverses them. Multiplying the sum by 4/7 gives **1/5** unconditional success. At any given shift, subtracting the data weight leaves the same global phase offset for all data basis states. The construction demonstrates exact filtering in finite dimensions. It does not optimize success for this small instance.

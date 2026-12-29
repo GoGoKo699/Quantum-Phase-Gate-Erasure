@@ -82,3 +82,9 @@ Use Section 1.2.2 to compare first averaging success over preparation labels at 
 Revisit Sections 2.1.3 and 2.2.2 for the [visible-layout proof](../science/visible-layout.md). Purify one fixed mixed probe and index the hidden columns by the erased bits and purification basis. For each hidden column, the accepted scalar must be the same at all charges. The scalar may change between columns. Use that freedom to choose a different survivor charge in each column when bounding the population of one total-weight layer. This is a proof technique, with no measurement of lost bits by the decoder.
 
 Finally use Sections 2.3.1–2.3.2 to check the [four-call filter](WORKED_EXAMPLE.md#four-calls-with-a-visible-layout). Verify that the selected unit rows act on orthogonal data sectors but leave a single success flag. Explain why preserving a record of the data weight would destroy the coherence in the example.
+
+## Reading the square-root success law
+
+Use Watrous §1.2.2 for the conditional probability distinction in [the converse](../science/gaussian-window.md). A hypothetical measurement of the erased sites gives an observer a sample of the original bits. Holding the full charge fixed makes the erased count hypergeometric even for a probe with highly unequal amplitudes inside that charge. This averaging statement needs a uniformly sampled loss pattern. The actual guarantee is worst-pattern because an average upper bound on success also bounds the minimum.
+
+Return to §§2.2–2.3 to interpret the receiver. Distinct erased strings usually give nonorthogonal surviving states. A trace-decreasing operation can separate linearly independent columns exactly. The reciprocal of its norm before rescaling determines how much amplitude can be kept. The [eight-query example](WORKED_EXAMPLE.md#separating-two-hidden-strings) makes that rescaling visible. The simultaneous norm bound and the limiting normal overlap are derived in the project.

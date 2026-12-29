@@ -17,6 +17,20 @@ f^*_{N,t,k}=\Theta\!\left(\min\!\left\{1,
 
 The constants are uniform over the budgets. For one gate and $`t\le N/4`$, this is of order $`\sqrt{t+1}/N`$. Exact success has positive probability precisely when $`k\le N-t`$. In the lossless case the success probability is exactly $`(1-k/(N+1))_+`$.
 
+### The success curve for square-root batches
+
+Suppose $`t/N\to\tau`$ with $`0\lt\tau\lt1/2`$ and $`k/\sqrt N\to\kappa>0`$. The best probability of exact success tends to
+
+```math
+2\Phi\!\left(-\kappa\sqrt{\frac{\tau}{1-\tau}}\right),
+```
+
+where $`\Phi`$ is the standard normal distribution function. For one quarter of the probes lost and a batch of about $`\sqrt N`$ gates, this gives **56.4%** success, compared with **24.8%** for optimal product probes.
+
+One fixed probe puts equal probability on a broad band of total charges and uses signs to distinguish the hidden strings after erasure. A contraction on the survivors separates the strings exactly on success. No lost bit is supplied. The [proof and matching converse](science/gaussian-window.md) apply to every erasure pattern. The sign construction allows exponential control cost. [Eight-query example](learning/WORKED_EXAMPLE.md#separating-two-hidden-strings)
+
+### Batches near the survivor count
+
 With one flagged erasure and the full batch $`k=N-1`$, the optimal success probability is asymptotic to $`1/(N\ln N)`$. Product probes achieve exactly $`2^{-(N-1)}`$. The [maximal-batch proof](science/maximal-batch.md) derives the leading constant from the charge weights that must survive either value of the erased bit.
 
 For $`k=N-1-s`$ with $`s=o(N)`$, the optimal success after one flagged loss is asymptotic to $`(s+1)/(N\ln[N/(s+1)])`$. A graph probe with truncated charge weights and a filter for several charge shifts attains the law. Every product preparation has at most $`\exp[-N\ln 2+o(N)]`$ success. [Near-maximal batch](science/near-maximal-batch.md)
@@ -48,6 +62,7 @@ For $`t/N\to\tau`$ the visible-layout exponent is $`H(\min\{\tau,1/2\})-\tau\ln2
 | Eight queries, one arbitrary erased probe, seven output gates | The graph circuit succeeds with probability $`15/383`$. Product probes achieve at most $`1/128`$. |
 | Eight queries, one arbitrary erased probe, six output gates | Two graph shifts give success $`30/383`$. Product probes give at most $`\sqrt{14}/64`$. |
 | Sixteen queries, any two erased probes, fourteen output gates | Two label qubits give $`21021/1534073`$ for each fixed pair, including all failed layouts. Product probes attain at most $`1/16384`$. |
+| Eight queries, one arbitrary erasure, two output gates | A signed probe on charges two through six gives 1/5 with a filter that separates the erased-bit branches. This illustrates the filter, without claiming finite optimality. |
 | General budgets | The intact-block decoder attains the optimal worst-case failure order. |
 
 ## Run the storage and retrieval circuit
@@ -72,6 +87,7 @@ For two losses, reserve two **ordinary query sites** chosen uniformly at random.
 | --- | --- |
 | When do the queries, erasures and data arrival happen? | [Operational model](science/model.md) |
 | Why can intact blocks implement the exact joint gate? | [Construction and converse](science/proof.md) |
+| What fraction of square-root batches can be retrieved exactly? | [Sharp success curve and product limit](science/gaussian-window.md) |
 | What is the success law when the batch uses all surviving charges? | [Maximal batch after one erasure](science/maximal-batch.md) |
 | What changes when the batch is slightly smaller? | [Near-maximal batch and product benchmark](science/near-maximal-batch.md) |
 | What changes with a second, third or fourth lost probe at full batch size? | [Success for fixed loss counts](science/fixed-loss.md) |

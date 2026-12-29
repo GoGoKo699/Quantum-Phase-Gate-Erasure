@@ -26,3 +26,7 @@ The checks use integers, rational probabilities, and symbolic powers of the unkn
 See the [proof](../science/proof.md) for the arbitrary-probe converse, the uniform asymptotic bounds, and the Fourier inequality behind the product ceiling.
 
 The [marked-set verifier](https://github.com/GoGoKo699/Quantum-Parallel-Marked-Set/blob/main/verification/check_flagged_erasure.py) checks the qutrit construction and finite converses for flagged marked-address search. See [flagged marked-address search](../science/flagged-search.md) for how its exact checks differ from the charge-profile checks above.
+
+## Square-root window checks
+
+The [exact tests](test_gaussian_window.py) verify the hypergeometric window minimum against both endpoints through 15 calls. They check the estimator-centered converse with flat, gapped and nonuniform priors. For the [paired-sign example](../learning/WORKED_EXAMPLE.md#separating-two-hidden-strings) they enumerate all eight erasures, calculate both dual-row responses, verify every relative data phase and obtain 1/5 exact success. Separate rational comparisons at 100, 400 and 900 calls check the central overlap and fair-product benchmarks near loss fraction one quarter. The normal limit and existence of simultaneous filters are analytic results in [the proof](../science/gaussian-window.md).
