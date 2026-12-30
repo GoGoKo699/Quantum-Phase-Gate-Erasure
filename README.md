@@ -120,6 +120,12 @@ The [science index](science/README.md) connects the results and their limits.
 
 The educational anchor is John Watrous, *The Theory of Quantum Information* (2018). Start with the [Watrous bridge](learning/WATROUS_BRIDGE.md), follow the [ten-query experiment](learning/WORKED_EXAMPLE.md) or the [four-call receiver](learning/WORKED_EXAMPLE.md#four-calls-with-a-visible-layout), or use the [30-milestone map](learning/MILESTONES.md).
 
+## The failure cost of one lost probe
+
+Erasing one arbitrary probe raises the leading one-qubit failure constant strictly above π. Even revealing the erased bit for the converse leaves a lower bound of 3.17246 to five decimal places.
+
+[Derivation](science/erased-program.md) · [One-Qubit-Phase-Program](https://github.com/GoGoKo699/One-Qubit-Phase-Program)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

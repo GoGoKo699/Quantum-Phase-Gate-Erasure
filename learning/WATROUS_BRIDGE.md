@@ -94,3 +94,7 @@ Return to §§2.2–2.3 to interpret the receiver. Distinct erased strings usual
 For [two erased qutrits](../science/three-level-filter.md#eight-queries-and-two-erased-positions), use §2.1.3 to write separate terms for the lost words 01 and 10. Both remove the same phase factor. At survivor counts (3,1,2) their normalized columns have inner product 1/3. Using an overlap with one column as a measurement would therefore also respond to the other.
 
 Revisit §§2.2.2 and 2.3.1. Multiply the full list of overlaps by the inverse Gram matrix and scale the result to a contraction. Which output register can be measured immediately? The recovered word can be read because it labels a term of the partial trace. The surviving counts must stay coherent until the receiver subtracts the data-dependent shift. Test this distinction on a superposition of data words 00 and 11. A recorded count would distinguish the two contributions that should end at a common shift.
+
+## The failure cost of one lost probe
+
+Read John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), Cambridge, 2018, §§2.1–2.3. Average the missing bit over all positions at fixed charge. Explain why the two conditional profiles cannot both equal the lossless profile. Then follow the [joint argument](../science/erased-program.md).

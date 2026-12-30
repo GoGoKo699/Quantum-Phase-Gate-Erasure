@@ -368,6 +368,8 @@ The **11 background/preliminaries milestones** assemble the phase orbit, the los
 
 ### M30 The complete loss and batch law
 
+**Application.** Average the missing bit over all positions at fixed charge. Explain why the two conditional profiles cannot both equal the lossless profile. [Check the argument](../science/erased-program.md).
+
 **Central question.** How does success depend on the number of missing queries and the slack between survivors and requested gates?
 
 **Understanding target.** Derive the Gram inequalities for each shift. Explain why the shifts can be accepted together, why the extreme charge spaces fix one common ray at full width, and why a truncated graph probe opens a two-dimensional filter for the retained interior shifts. Compare the harmonic upper bound with the graph construction, the product exponent, and the general failure law. For a full batch, use the numbers of ones and zeros in each lost string to explain why a third loss changes the exponent. For two losses, derive the alternating-label response and its harmonic normalization. For a growing loss count, turn the two endpoint ratios into a bound on the success exponent. With public labels, combine the outer and middle weights and the reflected-path count. Recover the larger loss exponent and the vanishing relative gain near half loss. For square-root batches combine the sampling window, exact separation of hidden strings and the overlap of two displaced normal densities. Compare the product limit under the same loss fraction.
