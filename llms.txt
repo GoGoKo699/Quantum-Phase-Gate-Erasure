@@ -6,6 +6,7 @@
 - [Model](science/model.md): one parallel call per physical probe, erasure before compression, delayed arbitrary reference-entangled data, and exact success-versus-failure contract.
 - [Proof](science/proof.md): pure charge-window retrieval, uniform planned block preparation, random-subset sampling converse, and finite separation from product probes.
 - [Square-root batches](science/gaussian-window.md) gives the limiting success curve at fixed loss below one half and the product-probe comparison. The [finite filter](learning/WORKED_EXAMPLE.md#separating-two-hidden-strings) separates hidden branches exactly. The construction permits exponential control cost.
+- [Late qutrit pair](science/three-level-filter.md) describes a fixed probe for every positive-entropy occupation profile after quarter loss, with exact heralding and a finite rational example. Its linked converse rules out intermediate optimal profiles.
 - [Maximal batch](science/maximal-batch.md) resolves the optimal success for one flagged erasure and the full late-data batch. It includes the fixed-probe Gram test and the attaining graph probe.
 - [Near-maximal batch](science/near-maximal-batch.md) generalizes the Gram test to multiple shifts and proves the leading success and product-probe exponent when the excess survivor count is sublinear.
 - [Fixed loss at full width](science/fixed-loss.md) gives the maximal-batch success orders for each fixed loss count, the unconditional graph-and-filter construction, and its product benchmark.

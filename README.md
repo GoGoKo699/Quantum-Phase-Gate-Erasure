@@ -29,6 +29,17 @@ where $`\Phi`$ is the standard normal distribution function. For one quarter of 
 
 One fixed probe puts equal probability on a broad band of total charges and uses signs to distinguish the hidden strings after erasure. A contraction on the survivors separates the strings exactly on success. No lost bit is supplied. The [proof and matching converse](science/gaussian-window.md) apply to every erasure pattern. The sign construction allows exponential control cost. [Eight-query example](learning/WORKED_EXAMPLE.md#separating-two-hidden-strings)
 
+### A level pair chosen after erasure
+
+For a diagonal **qutrit** gate, lose a quarter of the probes and only then choose two levels for the whole batch. The best limiting success for $`k/\sqrt N\to\kappa>0`$ is
+
+```math
+\max\left\{2\Phi(-\kappa/\sqrt2),\;
+  \frac23\Phi(-\kappa/\sqrt3)\right\}.
+```
+
+At κ ≈ 3.3642750776 the optimum switches from equal occupations to a uniform choice of one binary pair. [Late Choice Phase Gates](https://github.com/GoGoKo699/Late-Choice-Phase-Gates) gives the [common upper bound and the optimization](https://github.com/GoGoKo699/Late-Choice-Phase-Gates/blob/40dd0e880af8ba926048639f61b59cea46c44dab/science/quarter-loss.md). The [three-level construction](science/three-level-filter.md) here uses one fixed probe. Its filter separates all compatible lost words from the surviving systems alone, even words with the same counts. For [eight calls with two losses](science/three-level-filter.md#eight-queries-and-two-erased-positions) a finite example succeeds with probability 1/63 for two output gates on every requested pair.
+
 ### Batches near the survivor count
 
 With one flagged erasure and the full batch $`k=N-1`$, the optimal success probability is asymptotic to $`1/(N\ln N)`$. Product probes achieve exactly $`2^{-(N-1)}`$. The [maximal-batch proof](science/maximal-batch.md) derives the leading constant from the charge weights that must survive either value of the erased bit.
