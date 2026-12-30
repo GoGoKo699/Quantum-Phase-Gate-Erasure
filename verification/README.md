@@ -8,6 +8,7 @@ python3 -m unittest discover -s verification -v
 
 The checks use integers, rational probabilities, and symbolic powers of the unknown phase. They cover:
 
+- [Two lost qutrits](test_three_level_filter.py) out of eight. The check tests the Gram bound and left inverse on 196 blocks, all matrix units on two data qubits, and exact success 1/63 for every request. The [derivation](../science/three-level-filter.md) gives the large-register construction separately.
 - Charge-window overlap and its translated-total-variation and concentration bounds, including a gapped profile where the concentration bound is strict.
 - The lossless and full-loss endpoints and the range of batch sizes with positive exact success.
 - Successful filter action on a joint data and reference superposition. Each branch gives the intended data phases together with one common phase for that branch, and the squared filter amplitudes obey the trace-nonincreasing condition.
